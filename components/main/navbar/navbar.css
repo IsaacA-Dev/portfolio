@@ -166,7 +166,7 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .navbar {
     padding: 8px 10px;
   }

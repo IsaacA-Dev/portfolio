@@ -1,6 +1,6 @@
-# Portfolio — Isaac González
+# Portfolio — Isaac Gonzalez
 
-Portafolio personal de **Isaac González**, desarrollador **Full-Stack & Backend**. Sitio estático con identidad visual inspirada en **Mega Man X**, construido con HTML, CSS y JavaScript vanilla (ES Modules), sin frameworks ni proceso de build.
+Portafolio personal de **Isaac Gonzalez**, **Full-Stack Software Engineer**. Sitio estático con identidad visual inspirada en **Mega Man X**, construido con HTML, CSS y JavaScript vanilla (ES Modules), sin frameworks ni proceso de build.
 
 **Idioma por defecto:** inglés (`en`). El navbar permite cambiar a español (`es`) sin recargar la página.
 
@@ -13,6 +13,57 @@ Portafolio personal de **Isaac González**, desarrollador **Full-Stack & Backend
 
 ---
 
+## Sincronización con el CV oficial
+
+Los datos de `components/data.js` se sincronizaron con los archivos más recientes del repositorio local `../cv`:
+
+| Idioma | Fuente |
+| --- | --- |
+| Inglés | `cv-neumo-en.typ` |
+| Español | `cv-osa-fact.typ` |
+
+Se verificaron automáticamente contra los `.typ`:
+
+- Título profesional.
+- Resumen profesional.
+- Experiencia laboral: empresa, puesto, fechas, ubicación y logros.
+- Educación e idiomas.
+- Habilidades técnicas agrupadas.
+- Descripciones, tecnologías y logros de **Fynz**, **FisKey** y **ByYourOrders**.
+- Datos de contacto del encabezado: nombre, correo, teléfono y GitHub.
+
+**Resultado de la verificación:** `0` diferencias en los textos comparados.
+
+### PDF descargable
+
+El botón **Download CV (PDF)** apunta a:
+
+```text
+assets/cv/Isaac_Gonzalez_CV.pdf
+```
+
+El PDF se compiló con Typst desde el CV en inglés más reciente:
+
+```bash
+cd ../cv
+typst compile cv-neumo-en.typ \
+  ../portfolio/assets/cv/Isaac_Gonzalez_CV.pdf
+```
+
+Características: PDF válido, una página, metadatos y texto seleccionable.
+
+### Contacto sincronizado
+
+- **Nombre:** Isaac Gonzalez
+- **Correo:** `isaaca.dev.net@gmail.com`
+- **Teléfono:** `+52 664 311 8842`
+- **GitHub:** <https://github.com/IsaacA-Dev>
+- **LinkedIn:** <https://www.linkedin.com/in/isaac-gonzalez-dev/>
+
+> El `.typ` en inglés todavía usa el slug antiguo `isaac-gonzalez-27b7492a3`; el `.typ` en español más reciente usa `isaac-gonzalez-dev`. El portafolio usa este último, que coincide además con el enlace compartido originalmente.
+
+---
+
 ## Stack
 
 | Área | Tecnología |
@@ -22,7 +73,7 @@ Portafolio personal de **Isaac González**, desarrollador **Full-Stack & Backend
 | Lógica | JavaScript ES Modules, sin dependencias instalables |
 | Iconos | Font Awesome 5.13.0 local (`css/fontawesome`) |
 | Tipografía | `MegaManFont` (`assets/fonts/mega-man-x.otf`) |
-| Recursos | GIFs, foto y previews locales en `assets/` |
+| Recursos | GIFs, foto, previews y CV locales en `assets/` |
 
 No hay `package.json`, `node_modules` ni compilación. El sitio se sirve tal cual.
 
@@ -36,8 +87,7 @@ portfolio/
 ├── README.md
 ├── .nojekyll                       # Evita el procesamiento de Jekyll en GitHub Pages
 ├── assets/
-│   ├── cv/
-│   │   └── Isaac_Gonzalez_CV.pdf   # CV descargable (generado desde el portafolio)
+│   ├── cv/Isaac_Gonzalez_CV.pdf    # CV oficial en inglés compilado con Typst
 │   ├── fonts/mega-man-x.otf
 │   ├── img/
 │   │   ├── isaac.jpeg
@@ -48,10 +98,11 @@ portfolio/
 │   │   └── projects/
 │   │       ├── fynz.svg            # Preview placeholder
 │   │       ├── fiskey.svg          # Preview placeholder
+│   │       ├── byyourorders.svg    # Preview placeholder
 │   │       └── booksmart.svg       # Preview placeholder
 │   └── notes/colors.txt            # Notas de una paleta anterior (no se usa)
 ├── components/
-│   ├── data.js                     # Perfil, textos ES/EN, proyectos y skills
+│   ├── data.js                     # Perfil, CV, proyectos y skills
 │   └── main/
 │       ├── navbar/                 # navbar.html · navbar.css · navbar.js
 │       ├── home/                   # home.html · home.css · home.js
@@ -108,12 +159,12 @@ Puntos importantes:
 - Los errores de red o de importación se registran en consola sin romper el resto de la página.
 - Se añade un parámetro anti-caché a las peticiones de HTML y JS durante el desarrollo.
 
-### Layout actual
+### Secciones actuales
 
 ```text
-Navbar        → #welcome · #projects · #skills · #about + selector ES/EN
-Home          → Hero, proyectos, skills y about
-Footer        → GitHub · LinkedIn · Email
+Navbar        → #welcome · #experience · #projects · #skills · #about + ES/EN
+Home          → Hero · Experiencia · Proyectos · Habilidades · Sobre mí
+Footer        → GitHub · LinkedIn · Correo · Teléfono
 ```
 
 Los enlaces del navbar usan anclas reales y `scroll-margin-top` para compensar el header fijo.
@@ -124,11 +175,13 @@ Los enlaces del navbar usan anclas reales y `scroll-margin-top` para compensar e
 
 Todo el contenido editable vive en `components/data.js`:
 
-- `profile`: nombre, rol, email, GitHub, LinkedIn, CV y stack principal.
+- `profile`: nombre, rol por idioma, correo, teléfono, ubicación, GitHub, LinkedIn, CV y stack principal.
+- `summary`: resumen profesional exacto del CV, por idioma.
+- `experience`: puestos, fechas, ubicación y logros, por idioma.
+- `education` y `languages`: formación e idiomas del CV.
+- `skills`: grupos de habilidades técnicas, por idioma.
+- `projects`: proyectos destacados con descripción, stack, logros, imagen y enlaces.
 - `ui.en` / `ui.es`: textos de navegación, hero, secciones y footer.
-- `about.en` / `about.es`: descripción personal.
-- `projects`: los tres proyectos destacados.
-- `skills`: habilidades agrupadas en `frontend`, `backend` y `devops`.
 - `currentLanguage`: idioma activo (`"en"` por defecto).
 - `changeLanguage(lang)`: cambia el idioma, actualiza `<html lang>` y emite el evento `languagechange`.
 
@@ -142,21 +195,42 @@ export let currentLanguage = "en"; // o "es"
 
 ---
 
+## Experiencia y educación
+
+La sección **Experience** renderiza los dos puestos del CV:
+
+| Empresa | Puesto | Fechas |
+| --- | --- | --- |
+| Atomic Digital Systems | Full-Stack Developer | Feb 2026 – Present |
+| Rodinmex S. de R.L. de C.V. | Database Analyst Intern | Aug 2024 – Jan 2025 |
+
+La sección **About** muestra el resumen profesional, la educación y los idiomas:
+
+- **Educación:** B.Eng. in Multiplatform Software Development and Management — Universidad Tecnológica de Tijuana, Class of 2026.
+- **Idiomas:** Spanish Native / English Intermediate (B1) — Technical & Written.
+
+Todo el texto está también disponible en español con la versión más reciente del CV.
+
+---
+
 ## Proyectos destacados
 
 | Proyecto | Descripción | Stack | Enlaces |
 | --- | --- | --- | --- |
-| **Fynz** | Plataforma de finanzas personales: cuentas, transacciones, presupuestos y metas de ahorro. | React, TypeScript, Node.js, PostgreSQL | [Live](https://fynz-wheat.vercel.app) · [GitHub](https://github.com/IsaacA-Dev/Fynz) |
-| **FisKey** | Gestión fiscal y contable para empresas mexicanas con CFDI 4.0. | TypeScript, React, PostgreSQL | Pendientes (`#`) |
-| **Booksmart** | PWA y API para gestión de reservaciones y disponibilidad. | React PWA, Python, FastAPI, PostgreSQL | Pendientes (`#`) |
+| **Fynz + Fynz-SRV** | App de finanzas personales y API REST. | TypeScript, Next.js, React, Node.js, Fastify, PostgreSQL (Supabase), OpenAPI 3.0, Vercel, GitHub Actions | [Live](https://fynz-wheat.vercel.app/) · [GitHub](https://github.com/IsaacA-Dev/Fynz) |
+| **FisKey + FisKey License Service** | App fiscal local-first y microservicio de licencias. | Rust, Tauri, SvelteKit, Go, gRPC, SQLite, PostgreSQL (Supabase), Docker, Fly.io, GitHub Actions | Privados (`#`) |
+| **ByYourOrders** | Sistema de gestión de órdenes de manufactura. | Node.js, Express, Angular, MySQL, Docker, Kubernetes, Jenkins, Ansible | [GitHub](https://github.com/IsaacA-Dev/byo_project) |
+| **Booksmart** | PWA y API para gestión de citas y reservas. | Angular 21, TypeScript, Python, FastAPI, MySQL, Docker, GitHub Actions | Privados (`#`) |
 
 Cada tarjeta incluye:
 
 - Imagen de vista previa (`project.image`).
-- Problema que resuelve (`project.problem`).
-- Arquitectura y stack (`project.architecture`).
+- Descripción breve (`project.description`).
+- Logros del CV (`project.achievements`).
 - Chips de tecnologías (`project.stack`).
 - Botones **Live Demo** y **GitHub** (`live_url`, `github_url`).
+
+> **Booksmart** no aparece en el CV actual. Se conservó como proyecto adicional y sus datos se tomaron de `../booksmart_pwa` y `../booksmart_backend`. El CV lista **ByYourOrders**, que se añadió para que el portafolio refleje el CV completo.
 
 Los enlaces pendientes se renderizan deshabilitados y no navegan.
 
@@ -164,13 +238,25 @@ Los enlaces pendientes se renderizan deshabilitados y no navegan.
 
 ## Habilidades
 
-Se muestran como badges limpios, sin porcentajes ni niveles numéricos:
+Se muestran como badges limpios, sin porcentajes ni niveles numéricos. Los grupos coinciden con los del CV:
 
-- **Frontend:** TypeScript, React, Next.js, Angular, JavaScript, HTML5, CSS3, React Native.
-- **Backend & Databases:** Node.js, Python, FastAPI, Django, C#, Java, PostgreSQL, MySQL, MongoDB.
-- **DevOps & Testing:** Git, GitHub Actions, Docker, Linux, Jest, Postman.
+**Inglés**
 
-Para editarlas, modifica `skills` en `components/data.js`; los títulos de categoría están en `ui.<idioma>.skills.categories`.
+- Core
+- Testing & Quality
+- Backend & Data
+- Delivery
+- AI-assisted development
+
+**Español**
+
+- Backend
+- Bases de Datos
+- Integración y Fiscal
+- Calidad y Despliegue
+- Frontend
+
+Para editarlas, modifica `skills` en `components/data.js`.
 
 ---
 
@@ -189,7 +275,7 @@ El archivo `.nojekyll` evita que Jekyll procese el sitio. No se requiere GitHub 
 
 `index.html` incluye Open Graph y Twitter Card con:
 
-- Título y descripción.
+- Título y descripción alineados al CV.
 - Imagen `assets/img/og-preview.png` (1200×630).
 - URL canónica `https://isaacadev.github.io/portfolio/`.
 
@@ -199,38 +285,46 @@ Si cambias de dominio o de nombre de repositorio, actualiza `og:url` y `og:image
 
 ## Verificación realizada
 
+- CV compilado con Typst 0.15.1 (`cv-neumo-en.typ`), PDF de una página.
+- Comparación automática contra `cv-neumo-en.typ` y `cv-osa-fact.typ`: **0 diferencias** en resumen, experiencia, educación, idiomas, skills y proyectos del CV.
 - Servidor local con `python3 -m http.server 8000`.
 - Consola del navegador: **0 errores y 0 warnings**.
-- Todas las peticiones locales: **200 OK** (HTML, CSS, JS, fuentes, imágenes, SVG y PDF).
-- **375px:** sin desbordamiento horizontal (`scrollWidth === clientWidth`), menú hamburguesa funcional, tarjetas a ancho completo y tipografía legible.
-- **768px y 1440px:** sin desbordamiento; navbar de escritorio y grid de proyectos correctos.
-- Cambio ES/EN probado en navegador: actualiza títulos, navbar, hero, proyectos, skills, about, footer y `<html lang>`.
-- Enlaces de navbar probados: desplazan a `#welcome`, `#projects`, `#skills` y `#about` con offset del header.
+- Todas las peticiones locales: **200 OK**.
+- **375px:** sin desbordamiento horizontal, menú hamburguesa funcional y tarjetas a ancho completo.
+- **768px y 1440px:** sin desbordamiento; navbar, experiencia, proyectos y skills correctos.
+- Cambio ES/EN probado: actualiza títulos, navbar, hero, experiencia, proyectos, skills, about, footer y `<html lang>`.
+- Enlaces de navbar probados: `#welcome`, `#experience`, `#projects`, `#skills`, `#about`.
+- Botón de descarga probado: `assets/cv/Isaac_Gonzalez_CV.pdf`.
 - Enlaces pendientes (`#`) probados: no mueven el scroll ni cambian el hash.
-- CV y previews verificados por HTTP (`application/pdf` e `image/svg+xml`).
+- Ruta de GitHub Pages simulada en `/portfolio/`: carga correctamente.
 
 ---
 
 ## Pendientes para completar antes de difundir
 
-1. **Reemplazar las imágenes de preview** por capturas reales de cada proyecto:
+1. **Reemplazar las imágenes de preview** por capturas reales:
    - `assets/img/projects/fynz.svg`
    - `assets/img/projects/fiskey.svg`
+   - `assets/img/projects/byyourorders.svg`
    - `assets/img/projects/booksmart.svg`
 
    Recomendado: capturas 1600×900 en PNG/JPG. Actualiza `image` en `components/data.js` si cambias la extensión.
 
-2. **Agregar URLs de FisKey y Booksmart** en `components/data.js`:
-   - `live_url` y `github_url` de FisKey (hoy `#`).
-   - `live_url` y `github_url` de Booksmart (hoy `#`).
+2. **Agregar URLs de FisKey** (`live_url` y `github_url` hoy `#`). Los repositorios son privados.
 
-3. **Reemplazar el CV** `assets/cv/Isaac_Gonzalez_CV.pdf` por la versión final. El PDF actual se generó a partir de los datos del portafolio y sirve como base.
+3. **Agregar URLs de Booksmart** (`live_url` y `github_url` hoy `#`). Los repositorios están bajo `MaveDevs` y no tienen demo pública activa.
 
-4. **Confirmar el perfil de GitHub.** Se usó `https://github.com/IsaacA-Dev` (dueño del repo y de los proyectos Fynz). Si el perfil principal es `isaacabdiel`, cambia `profile.github` en `components/data.js`.
+4. **Unificar el LinkedIn.** El portafolio usa `isaac-gonzalez-dev`; el `.typ` en inglés todavía tiene `isaac-gonzalez-27b7492a3`. Si el slug definitivo es el largo, actualiza `profile.linkedin` en `components/data.js` y recompila el CV.
 
-5. **Confirmar el correo de contacto.** Se usó `isaaca.devnet@gmail.com` (visible en el historial de commits). Si prefieres otro, actualiza `profile.email`.
+5. **Confirmar el correo y teléfono** si cambian: hoy son `isaaca.dev.net@gmail.com` y `+52 664 311 8842`, exactamente como en el CV.
 
-6. **Añadir métricas de impacto** si las tienes (usuarios, transacciones, tiempo ahorrado, uptime). Hoy las descripciones explican el problema y la arquitectura, pero no incluyen números.
+6. **Recompilar el PDF** cuando actualices el CV:
+
+   ```bash
+   cd ../cv
+   typst compile cv-neumo-en.typ \
+     ../portfolio/assets/cv/Isaac_Gonzalez_CV.pdf
+   ```
 
 ---
 
@@ -252,4 +346,4 @@ Si cambias de dominio o de nombre de repositorio, actualiza `og:url` y `og:image
 
 ---
 
-Proyecto personal de [Isaac González](https://github.com/IsaacA-Dev).
+Proyecto personal de [Isaac Gonzalez](https://github.com/IsaacA-Dev).

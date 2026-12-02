@@ -1,9 +1,12 @@
 import {
-  about,
   currentLanguage,
+  education,
+  experience,
+  languages,
   profile,
   projects,
   skills,
+  summary,
   ui,
 } from "../../data.js";
 
@@ -42,6 +45,7 @@ function render() {
   }
 
   drawWelcome(t);
+  drawExperience(t);
   drawProjects(t);
   drawSkills(t);
   drawAbout(t);
@@ -50,7 +54,8 @@ function render() {
 function drawWelcome(t) {
   document.getElementById("welcome-eyebrow").textContent = t.hero.eyebrow;
   document.getElementById("welcome-title").textContent = t.hero.greeting;
-  document.getElementById("welcome-role").textContent = t.hero.role;
+  document.getElementById("welcome-role").textContent =
+    profile.role[currentLanguage];
   document.getElementById("welcome-stack-label").textContent =
     t.hero.stackLabel;
 
@@ -71,6 +76,37 @@ function drawWelcome(t) {
   `;
 }
 
+function drawExperience(t) {
+  document.getElementById("experience-kicker").textContent =
+    t.experience.kicker;
+  document.getElementById("experience-title").textContent = t.experience.title;
+
+  document.getElementById("experience-list").innerHTML = experience[
+    currentLanguage
+  ]
+    .map(
+      (job) => `
+        <article class="experience-card">
+          <div class="experience-head">
+            <div class="experience-heading">
+              <h3 class="experience-role">${job.role}</h3>
+              <p class="experience-company">${job.company}</p>
+            </div>
+            <div class="experience-meta">
+              <span class="experience-dates">${job.dates}</span>
+              <span class="experience-location">${job.location}</span>
+            </div>
+          </div>
+
+          <ul class="experience-achievements">
+            ${job.achievements.map((achievement) => `<li>${achievement}</li>`).join("")}
+          </ul>
+        </article>
+      `,
+    )
+    .join("");
+}
+
 function drawProjects(t) {
   document.getElementById("projects-kicker").textContent = t.projects.kicker;
   document.getElementById("projects-title").textContent = t.projects.title;
@@ -81,6 +117,10 @@ function drawProjects(t) {
     .map((project) => {
       const stack = project.stack
         .map((technology) => `<li>${technology}</li>`)
+        .join("");
+
+      const achievements = project.achievements[currentLanguage]
+        .map((achievement) => `<li>${achievement}</li>`)
         .join("");
 
       return `
@@ -96,14 +136,14 @@ function drawProjects(t) {
 
           <div class="project-body">
             <h3 class="project-name">${project.name}</h3>
-            <p class="project-text">
-              <strong>${t.projects.problemLabel}:</strong>
-              ${project.problem[currentLanguage]}
+            <p class="project-description">
+              ${project.description[currentLanguage]}
             </p>
-            <p class="project-text">
-              <strong>${t.projects.architectureLabel}:</strong>
-              ${project.architecture[currentLanguage]}
-            </p>
+
+            <p class="project-highlights-label">${t.projects.highlights}</p>
+            <ul class="project-highlights">
+              ${achievements}
+            </ul>
 
             <ul class="project-stack" aria-label="${project.name} stack">
               ${stack}
@@ -157,15 +197,15 @@ function drawSkills(t) {
   document.getElementById("skills-title").textContent = t.skills.title;
   document.getElementById("skills-subtitle").textContent = t.skills.subtitle;
 
-  const categories = ["frontend", "backend", "devops"];
-
-  document.getElementById("skills-content").innerHTML = categories
+  document.getElementById("skills-content").innerHTML = skills[
+    currentLanguage
+  ]
     .map(
-      (category) => `
+      (group) => `
         <section class="skill-group">
-          <h3 class="skill-group-title">${t.skills.categories[category]}</h3>
+          <h3 class="skill-group-title">${group.title}</h3>
           <ul class="skill-badges">
-            ${skills[category]
+            ${group.items
               .map((skill) => `<li class="skill-badge">${skill}</li>`)
               .join("")}
           </ul>
@@ -178,7 +218,20 @@ function drawSkills(t) {
 function drawAbout(t) {
   document.getElementById("about-kicker").textContent = t.about.kicker;
   document.getElementById("about-title").textContent = t.about.title;
-  document.getElementById("about-role").textContent = t.about.role;
+  document.getElementById("about-role").textContent =
+    profile.role[currentLanguage];
   document.getElementById("about-description").textContent =
-    about[currentLanguage];
+    summary[currentLanguage];
+
+  document.getElementById("education-title").textContent =
+    t.about.educationTitle;
+  document.getElementById("education-degree").textContent =
+    education[currentLanguage].degree;
+  document.getElementById("education-institution").textContent =
+    education[currentLanguage].institution;
+
+  document.getElementById("languages-title").textContent =
+    t.about.languagesTitle;
+  document.getElementById("languages-text").textContent =
+    languages[currentLanguage];
 }

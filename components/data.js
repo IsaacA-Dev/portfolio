@@ -1,8 +1,17 @@
 export const profile = {
-  name: "Isaac Abdiel González Gutiérrez",
-  shortName: "Isaac González",
-  role: "Full-Stack & Backend Developer",
-  email: "isaaca.devnet@gmail.com",
+  name: "Isaac Gonzalez",
+  shortName: "Isaac Gonzalez",
+  role: {
+    en: "Full-Stack Software Engineer (React, Node.js, PostgreSQL)",
+    es: "Desarrollador Backend & Full-Stack | SQL, APIs REST y Procesamiento Fiscal (CFDI 4.0)",
+  },
+  email: "isaaca.dev.net@gmail.com",
+  phone: "+526643118842",
+  phoneDisplay: "+52 664 311 8842",
+  location: {
+    en: "Tijuana, Mexico",
+    es: "Tijuana, Baja California, México",
+  },
   github: "https://github.com/IsaacA-Dev",
   linkedin: "https://www.linkedin.com/in/isaac-gonzalez-dev/",
   cv: "assets/cv/Isaac_Gonzalez_CV.pdf",
@@ -12,9 +21,10 @@ export const profile = {
 export const ui = {
   en: {
     meta: {
-      title: "Isaac González | Full-Stack & Backend Developer",
+      title:
+        "Isaac Gonzalez | Full-Stack Software Engineer (React, Node.js, PostgreSQL)",
       description:
-        "Portfolio of Isaac González, a full-stack and backend developer specializing in TypeScript, React, Next.js, Node.js, PostgreSQL and Python.",
+        "Full-stack engineer with production experience in React, TypeScript, Node.js, and PostgreSQL. I ship automated tests, WCAG 2.1 AA accessibility, Docker, and CI/CD.",
     },
     nav: {
       aria: "Main navigation",
@@ -23,6 +33,7 @@ export const ui = {
       language: "Select language",
       links: [
         { label: "Home", href: "#welcome" },
+        { label: "Experience", href: "#experience" },
         { label: "Projects", href: "#projects" },
         { label: "Skills", href: "#skills" },
         { label: "About", href: "#about" },
@@ -31,51 +42,51 @@ export const ui = {
     hero: {
       eyebrow: "PLAYER 1 // READY",
       greeting: "Hi, I'm Isaac",
-      role: "Full-Stack & Backend Developer",
       stackLabel: "Core stack",
       downloadCv: "Download CV (PDF)",
       github: "GitHub",
       linkedin: "LinkedIn",
     },
+    experience: {
+      kicker: "01 // EXPERIENCE",
+      title: "Experience",
+    },
     projects: {
-      kicker: "01 // WORK",
+      kicker: "02 // WORK",
       title: "Featured projects",
-      subtitle: "Production software built to solve real business problems.",
-      problemLabel: "Problem",
-      architectureLabel: "Architecture & stack",
+      subtitle: "Selected production work and personal projects.",
       production: "In production",
+      highlights: "Highlights",
       live: "Live Demo",
       github: "GitHub",
       pending: "Link coming soon",
     },
     skills: {
-      kicker: "02 // TOOLKIT",
-      title: "Skills",
+      kicker: "03 // TOOLKIT",
+      title: "Technical Skills",
       subtitle:
         "Technologies and tools I use to design, build and ship reliable products.",
-      categories: {
-        frontend: "Frontend",
-        backend: "Backend & Databases",
-        devops: "DevOps & Testing",
-      },
     },
     about: {
-      kicker: "03 // PROFILE",
+      kicker: "04 // PROFILE",
       title: "About Me",
-      role: "Full-Stack & Backend Developer",
+      educationTitle: "Education",
+      languagesTitle: "Languages",
     },
     footer: {
       tagline: "Let's build something reliable together.",
       contact: "Contact",
       email: "Email",
+      phone: "Phone",
       rights: "All rights reserved.",
     },
   },
   es: {
     meta: {
-      title: "Isaac González | Desarrollador Full-Stack & Backend",
+      title:
+        "Isaac Gonzalez | Desarrollador Backend & Full-Stack | SQL, APIs REST y CFDI 4.0",
       description:
-        "Portafolio de Isaac González, desarrollador full-stack y backend especializado en TypeScript, React, Next.js, Node.js, PostgreSQL y Python.",
+        "Desarrollador backend y full-stack con experiencia en sistemas empresariales y ERP interno. Node.js, TypeScript, Python (FastAPI), C#/.NET, PostgreSQL, MySQL y PL/pgSQL.",
     },
     nav: {
       aria: "Navegación principal",
@@ -84,6 +95,7 @@ export const ui = {
       language: "Seleccionar idioma",
       links: [
         { label: "Inicio", href: "#welcome" },
+        { label: "Experiencia", href: "#experience" },
         { label: "Proyectos", href: "#projects" },
         { label: "Habilidades", href: "#skills" },
         { label: "Sobre mí", href: "#about" },
@@ -92,137 +104,358 @@ export const ui = {
     hero: {
       eyebrow: "JUGADOR 1 // LISTO",
       greeting: "Hola, soy Isaac",
-      role: "Desarrollador Full-Stack & Backend",
       stackLabel: "Stack principal",
       downloadCv: "Descargar CV (PDF)",
       github: "GitHub",
       linkedin: "LinkedIn",
     },
+    experience: {
+      kicker: "01 // EXPERIENCIA",
+      title: "Experiencia profesional",
+    },
     projects: {
-      kicker: "01 // TRABAJO",
+      kicker: "02 // TRABAJO",
       title: "Proyectos destacados",
-      subtitle:
-        "Software en producción construido para resolver problemas reales de negocio.",
-      problemLabel: "Problema",
-      architectureLabel: "Arquitectura y stack",
+      subtitle: "Trabajo en producción y proyectos personales seleccionados.",
       production: "En producción",
+      highlights: "Logros",
       live: "Demo en vivo",
       github: "GitHub",
       pending: "Enlace próximamente",
     },
     skills: {
-      kicker: "02 // HERRAMIENTAS",
-      title: "Habilidades",
+      kicker: "03 // HERRAMIENTAS",
+      title: "Habilidades técnicas",
       subtitle:
         "Tecnologías y herramientas que uso para diseñar, construir y entregar productos confiables.",
-      categories: {
-        frontend: "Frontend",
-        backend: "Backend y bases de datos",
-        devops: "DevOps y testing",
-      },
     },
     about: {
-      kicker: "03 // PERFIL",
+      kicker: "04 // PERFIL",
       title: "Sobre mí",
-      role: "Desarrollador Full-Stack & Backend",
+      educationTitle: "Educación",
+      languagesTitle: "Idiomas",
     },
     footer: {
       tagline: "Construyamos algo confiable juntos.",
       contact: "Contacto",
       email: "Correo",
+      phone: "Teléfono",
       rights: "Todos los derechos reservados.",
     },
   },
 };
 
-export const about = {
-  en: `I'm Isaac Abdiel González Gutiérrez, a full-stack developer focused on backend architecture, application modeling and requirements analysis. I enjoy designing scalable APIs and data models, then connecting them with clean, reliable interfaces.
-
-My core stack is TypeScript, React, Next.js, Node.js, PostgreSQL and Python. I care about software that is maintainable, efficient and ready for production, from the database schema to the last UI detail.
-
-I'm always looking for new challenges and interesting problems to solve. If you have a project in mind, let's talk.`,
-  es: `Soy Isaac Abdiel González Gutiérrez, desarrollador full-stack enfocado en arquitectura backend, modelado de aplicaciones y análisis de requerimientos. Disfruto diseñar APIs y modelos de datos escalables, y conectarlos con interfaces limpias y confiables.
-
-Mi stack principal es TypeScript, React, Next.js, Node.js, PostgreSQL y Python. Me importa el software mantenible, eficiente y listo para producción, desde el esquema de base de datos hasta el último detalle de la interfaz.
-
-Siempre busco nuevos retos y problemas interesantes por resolver. Si tienes un proyecto en mente, hablemos.`,
+// Exact professional summaries from the official CV.
+export const summary = {
+  en: "Full-stack engineer with production experience in React, TypeScript, Node.js, and PostgreSQL. I ship automated tests, WCAG 2.1 AA accessibility, Docker, and CI/CD, using AI-assisted tools (Cursor, Claude Code/OpenCode) daily.",
+  es: "Desarrollador backend y full-stack con experiencia en sistemas empresariales y ERP interno. Trabajo con Node.js, TypeScript, Python (FastAPI) y C#/.NET; diseño y optimizo bases de datos relacionales (PostgreSQL, MySQL, PL/pgSQL), integro APIs REST (JSON/XML) y construyo lógica fiscal CFDI 4.0: PUE/PPD, IVA y cierres mensuales.",
 };
 
+// Exact experience from the latest English and Spanish CV versions.
+export const experience = {
+  en: [
+    {
+      role: "Full-Stack Developer",
+      company: "Atomic Digital Systems",
+      dates: "Feb 2026 – Present",
+      location: "Tijuana, Mexico",
+      achievements: [
+        "Implemented centralized dynamic RBAC in Next.js/TypeScript/MUI with role hierarchy and no-redeploy updates.",
+        "Built a white-label theme editor in React/Vite and PostgreSQL/Supabase with server-side WCAG 2.1 AA contrast validation (4.5:1) and private brand fonts.",
+        "Authored audited SQL migrations with PL/pgSQL and pgTAP tests, and strengthened GitHub Actions CI/CD with multi-architecture Docker builds.",
+        "Redesigned the variable incentive engine in Node.js/Express and MongoDB with six metrics and segmented compliance rules for auditable logic.",
+      ],
+    },
+    {
+      role: "Database Analyst Intern",
+      company: "Rodinmex S. de R.L. de C.V.",
+      dates: "Aug 2024 – Jan 2025",
+      location: "Tijuana, Mexico",
+      achievements: [
+        "Modeled the ERP relational database from requirements, defining entities, relationships, and integrity rules.",
+        "Optimized SQL structures and queries to accelerate administrative workflows while preserving data integrity.",
+      ],
+    },
+  ],
+  es: [
+    {
+      role: "Desarrollador Full-Stack",
+      company: "Atomic Digital Systems",
+      dates: "Feb 2026 – Actualidad",
+      location: "Tijuana, B.C.",
+      achievements: [
+        "Implementé migraciones SQL auditadas en PostgreSQL con PL/pgSQL, pruebas automatizadas con pgTAP y CI/CD con Docker y GitHub Actions, garantizando integridad y trazabilidad del esquema.",
+        "Diseñé un sistema centralizado de control de acceso basado en roles (RBAC) con jerarquía y capacidades, enfocado en la seguridad y protección de datos.",
+        "Rediseñé el motor de incentivos y la lógica de negocio en Node.js (Express) y MongoDB con seis indicadores y reglas de cumplimiento segmentadas.",
+        "Desarrollé la interfaz frontend y un editor de marca blanca con React, Next.js, TypeScript y MUI, con validación de temas y tipografías privadas en servidor.",
+      ],
+    },
+    {
+      role: "Practicante — Analista de Bases de Datos",
+      company: "Rodinmex S. de R.L. de C.V.",
+      dates: "Ago 2024 – Ene 2025",
+      location: "Tijuana, B.C.",
+      achievements: [
+        "Diseñé y modelé la base de datos relacional de un ERP interno, definiendo entidades, relaciones, normalización y reglas de integridad.",
+        "Optimicé consultas y estructuras SQL para agilizar los procesos administrativos, preservando la integridad transaccional y la consistencia de los datos.",
+      ],
+    },
+  ],
+};
+
+// Exact education and language levels from the official CV.
+export const education = {
+  en: {
+    degree: "B.Eng. in Multiplatform Software Development and Management",
+    institution:
+      "Universidad Tecnológica de Tijuana | TSU in Information and Communication Technologies | Class of 2026",
+  },
+  es: {
+    degree: "Ingeniería en Desarrollo y Gestión de Software Multiplataforma",
+    institution:
+      "Universidad Tecnológica de Tijuana | TSU en Tecnologías de la Información y Comunicación | Egresado 2026",
+  },
+};
+
+export const languages = {
+  en: "Spanish: Native | English: Intermediate (B1) — Technical & Written",
+  es: "Español: Nativo | Inglés: Técnico intermedio (lectura de documentación y comunicación técnica escrita)",
+};
+
+// Exact technical skills from the latest English and Spanish CV versions.
+export const skills = {
+  en: [
+    {
+      title: "Core",
+      items: [
+        "JavaScript/TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "REST APIs",
+        "Vite",
+        "Material UI (MUI)",
+      ],
+    },
+    {
+      title: "Testing & Quality",
+      items: [
+        "Automated testing (pgTAP, unit/integration testing)",
+        "WCAG 2.1 AA accessibility",
+        "Git/PR workflows",
+      ],
+    },
+    {
+      title: "Backend & Data",
+      items: [
+        "Express",
+        "Fastify",
+        "MongoDB",
+        "MySQL",
+        "SQLite",
+        "PL/pgSQL",
+        "Kysely",
+        "JWT",
+        "gRPC",
+        "OpenAPI",
+      ],
+    },
+    {
+      title: "Delivery",
+      items: [
+        "Docker",
+        "CI/CD (GitHub Actions)",
+        "Jenkins",
+        "Kubernetes",
+        "Vercel",
+        "Fly.io",
+      ],
+    },
+    {
+      title: "AI-assisted development",
+      items: ["Cursor", "Claude Code / OpenCode"],
+    },
+  ],
+  es: [
+    {
+      title: "Backend",
+      items: [
+        "Node.js (Express, Fastify)",
+        "Python (FastAPI)",
+        "C# (.NET)",
+        "TypeScript",
+      ],
+    },
+    {
+      title: "Bases de Datos",
+      items: [
+        "PostgreSQL (PL/pgSQL, pgTAP)",
+        "MySQL",
+        "SQLite",
+        "MongoDB",
+        "modelado relacional y optimización de consultas SQL",
+      ],
+    },
+    {
+      title: "Integración y Fiscal",
+      items: [
+        "APIs REST",
+        "JSON",
+        "XML",
+        "procesamiento de CFDI 4.0 (PUE/PPD/IVA)",
+        "OpenAPI 3.0",
+        "gRPC",
+      ],
+    },
+    {
+      title: "Calidad y Despliegue",
+      items: [
+        "Git",
+        "pruebas unitarias y de integración",
+        "Docker",
+        "CI/CD (GitHub Actions)",
+      ],
+    },
+    {
+      title: "Frontend",
+      items: ["React", "Next.js", "Angular", "SvelteKit"],
+    },
+  ],
+};
+
+// Project content follows the official CV. Booksmart is kept as an
+// additional project because it is not listed in the current CV.
 export const projects = [
   {
     id: "fynz",
-    name: "Fynz",
+    name: "Fynz + Fynz-SRV",
     image: "assets/img/projects/fynz.svg",
-    stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
-    live_url: "https://fynz-wheat.vercel.app",
+    description: {
+      en: "Personal finance app and backend REST API",
+      es: "Aplicación financiera personal y su API backend",
+    },
+    stack: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Node.js",
+      "Fastify",
+      "PostgreSQL (Supabase)",
+      "OpenAPI 3.0",
+      "Vercel",
+      "GitHub Actions",
+    ],
+    achievements: {
+      en: [
+        "Built the full-stack app with Next.js, React, TypeScript, Supabase SSR authentication, and 13 RPCs, with 17 test files; live demo: https://fynz-wheat.vercel.app/.",
+        "Developed the API with Node.js, Fastify, and Kysely on PostgreSQL, plus JWT, Zod validation, and REST/OpenAPI 3.0 docs; CI/CD with GitHub Actions to Vercel and Render.",
+      ],
+      es: [
+        "Construí el backend financiero con Node.js (Fastify) y PostgreSQL, con contratos OpenAPI 3.0, validación estricta con Zod y JWT, y pruebas automatizadas.",
+        "Desarrollé la app full-stack con Next.js, React y TypeScript, autenticación SSR y CI/CD con GitHub Actions.",
+      ],
+    },
+    live_url: "https://fynz-wheat.vercel.app/",
     github_url: "https://github.com/IsaacA-Dev/Fynz",
-    problem: {
-      en: "Personal finance is usually split across banking apps, spreadsheets and notes. Fynz brings accounts, transactions, budgets and savings goals into a single platform so people can understand their real financial health.",
-      es: "Las finanzas personales suelen estar repartidas entre apps bancarias, hojas de cálculo y notas. Fynz reúne cuentas, transacciones, presupuestos y metas de ahorro en una sola plataforma para entender la salud financiera real.",
-    },
-    architecture: {
-      en: "React + TypeScript frontend, a Node.js API layer and PostgreSQL for transactional and reporting data. The UI is optimized for fast data entry and clear, real-time insights.",
-      es: "Frontend en React + TypeScript, capa de API con Node.js y PostgreSQL para datos transaccionales y reportes. La interfaz está optimizada para captura rápida y visualización clara en tiempo real.",
-    },
   },
   {
     id: "fiskey",
-    name: "FisKey",
+    name: "FisKey + FisKey License Service",
     image: "assets/img/projects/fiskey.svg",
-    stack: ["TypeScript", "React", "PostgreSQL"],
+    description: {
+      en: "Local-first tax application and licensing microservice",
+      es: "Aplicación de escritorio con procesamiento local para cálculo fiscal",
+    },
+    stack: [
+      "Rust",
+      "Tauri",
+      "SvelteKit",
+      "Go",
+      "gRPC",
+      "SQLite",
+      "PostgreSQL (Supabase)",
+      "Docker",
+      "Fly.io",
+      "GitHub Actions",
+    ],
+    achievements: {
+      en: [
+        "Built the local-first desktop app in Rust/Tauri with a CFDI 4.0 parser, SQLite, and 82 automated tests; automated Windows releases.",
+        "Implemented the Go/gRPC licensing microservice with Ed25519 licenses, offline verification, and PostgreSQL; distroless Docker image on Fly.io.",
+      ],
+      es: [
+        "Procesé localmente archivos XML CFDI 4.0 de facturas emitidas y recibidas, con cálculo automatizado de balance PUE, separación de comprobantes PPD pendientes y estimación de IVA.",
+        "Implementé el congelamiento de cierres mensuales y la exportación a Excel, respaldado por SQLite y 82 pruebas automatizadas en Rust/Tauri.",
+      ],
+    },
     live_url: "#",
     github_url: "#",
-    problem: {
-      en: "Mexican businesses need to issue invoices and keep accounting records aligned with constantly changing tax rules. FisKey centralizes fiscal and accounting management with native CFDI 4.0 support.",
-      es: "Las empresas mexicanas necesitan emitir facturas y mantener su contabilidad alineada con reglas fiscales que cambian constantemente. FisKey centraliza la gestión fiscal y contable con soporte nativo para CFDI 4.0.",
+  },
+  {
+    id: "byyourorders",
+    name: "ByYourOrders",
+    image: "assets/img/projects/byyourorders.svg",
+    description: {
+      en: "Manufacturing order management system",
+      es: "Sistema de gestión de órdenes de manufactura",
     },
-    architecture: {
-      en: "React + TypeScript interface backed by a PostgreSQL data model designed for invoices, taxes and accounting rules, with validation flows for CFDI 4.0 and Mexican tax calculations.",
-      es: "Interfaz en React + TypeScript respaldada por un modelo de datos en PostgreSQL diseñado para facturas, impuestos y reglas contables, con flujos de validación para CFDI 4.0 y cálculo de impuestos en México.",
+    stack: [
+      "Node.js",
+      "Express",
+      "Angular",
+      "MySQL",
+      "Docker",
+      "Kubernetes",
+      "Jenkins",
+      "Ansible",
+    ],
+    achievements: {
+      en: [
+        "Developed a Node.js/Express REST API with JWT and role-based access, backed by an 18-table relational MySQL schema; built the Angular SSR frontend.",
+        "Set up CI/CD with Jenkins, Docker, and Ansible, and deployed the MySQL database, API, and frontend to Kubernetes.",
+      ],
+      es: [
+        "Diseñé un esquema relacional de 18 tablas en MySQL para órdenes, modelos, materiales y usuarios.",
+        "Desarrollé una API REST en Node.js (Express) con JWT y control de roles, y desplegué la solución con Docker.",
+      ],
     },
+    live_url: "#",
+    github_url: "https://github.com/IsaacA-Dev/byo_project",
   },
   {
     id: "booksmart",
     name: "Booksmart",
     image: "assets/img/projects/booksmart.svg",
-    stack: ["React PWA", "Python", "FastAPI", "PostgreSQL"],
+    description: {
+      en: "PWA and backend API for appointment and booking management",
+      es: "PWA y backend API para gestión de citas y reservas",
+    },
+    stack: [
+      "Angular 21",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "MySQL",
+      "Docker",
+      "GitHub Actions",
+    ],
+    achievements: {
+      en: [
+        "Built an installable Angular PWA with service workers, offline support, and a multi-stage Docker/Nginx deployment.",
+        "Developed a FastAPI + MySQL API for appointments, worker availability, reviews, notifications, and multi-tenant business isolation.",
+        "Automated builds and deployments with GitHub Actions.",
+      ],
+      es: [
+        "Construí una PWA instalable en Angular con service workers, soporte offline y despliegue multi-stage con Docker/Nginx.",
+        "Desarrollé una API en FastAPI + MySQL para citas, disponibilidad de trabajadores, reseñas, notificaciones y aislamiento multi-tenant por negocio.",
+        "Automaticé builds y despliegues con GitHub Actions.",
+      ],
+    },
     live_url: "#",
     github_url: "#",
-    problem: {
-      en: "Small businesses still manage bookings by phone, messages and paper. Booksmart provides a mobile-first PWA and API to centralize availability, reservations and customer management.",
-      es: "Muchos negocios todavía gestionan sus reservas por teléfono, mensajes y papel. Booksmart ofrece una PWA mobile-first y una API para centralizar disponibilidad, reservaciones y gestión de clientes.",
-    },
-    architecture: {
-      en: "Installable React PWA with a Python/FastAPI backend and PostgreSQL. The API handles availability, reservations and customer records for production booking workflows.",
-      es: "PWA instalable en React con backend Python/FastAPI y PostgreSQL. La API gestiona disponibilidad, reservaciones y registros de clientes para flujos de reserva en producción.",
-    },
   },
 ];
-
-export const skills = {
-  frontend: [
-    "TypeScript",
-    "React",
-    "Next.js",
-    "Angular",
-    "JavaScript",
-    "HTML5",
-    "CSS3",
-    "React Native",
-  ],
-  backend: [
-    "Node.js",
-    "Python",
-    "FastAPI",
-    "Django",
-    "C#",
-    "Java",
-    "PostgreSQL",
-    "MySQL",
-    "MongoDB",
-  ],
-  devops: ["Git", "GitHub Actions", "Docker", "Linux", "Jest", "Postman"],
-};
 
 // Default language for the site. The toggle in the navbar switches to "es".
 export let currentLanguage = "en";
