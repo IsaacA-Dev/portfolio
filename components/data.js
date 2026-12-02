@@ -85,7 +85,7 @@ export const ui = {
   es: {
     meta: {
       title:
-        "Isaac Gonzalez | Desarrollador Backend & Full-Stack | SQL, APIs REST y CFDI 4.0",
+        "Isaac Gonzalez | Desarrollador Backend & Full-Stack | SQL, APIs REST y PostgreSQL",
       description:
         "Desarrollador backend y full-stack con experiencia en sistemas empresariales y ERP interno. Node.js, TypeScript, Python (FastAPI), C#/.NET, PostgreSQL, MySQL y PL/pgSQL.",
     },
@@ -147,10 +147,10 @@ export const ui = {
   },
 };
 
-// Exact professional summaries from the official CV.
+// Professional summaries. Fiscal details are kept in the FisKey project.
 export const summary = {
   en: "Full-stack engineer with production experience in React, TypeScript, Node.js, and PostgreSQL. I ship automated tests, WCAG 2.1 AA accessibility, Docker, and CI/CD, using AI-assisted tools (Cursor, Claude Code/OpenCode) daily.",
-  es: "Desarrollador backend y full-stack con experiencia en sistemas empresariales y ERP interno. Trabajo con Node.js, TypeScript, Python (FastAPI) y C#/.NET; diseño y optimizo bases de datos relacionales (PostgreSQL, MySQL, PL/pgSQL), integro APIs REST (JSON/XML) y construyo lógica fiscal CFDI 4.0: PUE/PPD, IVA y cierres mensuales.",
+  es: "Desarrollador backend y full-stack con experiencia en sistemas empresariales y ERP interno. Trabajo con Node.js, TypeScript, Python (FastAPI) y C#/.NET; diseño y optimizo bases de datos relacionales (PostgreSQL, MySQL, PL/pgSQL) e integro APIs REST (JSON/XML).",
 };
 
 // Exact experience from the latest English and Spanish CV versions.
@@ -224,7 +224,7 @@ export const languages = {
   es: "Español: Nativo | Inglés: Técnico intermedio (lectura de documentación y comunicación técnica escrita)",
 };
 
-// Exact technical skills from the latest English and Spanish CV versions.
+// Technical skills. Fiscal details are kept in the FisKey project.
 export const skills = {
   en: [
     {
@@ -300,15 +300,8 @@ export const skills = {
       ],
     },
     {
-      title: "Integración y Fiscal",
-      items: [
-        "APIs REST",
-        "JSON",
-        "XML",
-        "procesamiento de CFDI 4.0 (PUE/PPD/IVA)",
-        "OpenAPI 3.0",
-        "gRPC",
-      ],
+      title: "Integración",
+      items: ["APIs REST", "JSON", "XML", "OpenAPI 3.0", "gRPC"],
     },
     {
       title: "Calidad y Despliegue",

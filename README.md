@@ -34,6 +34,8 @@ Se verificaron automáticamente contra los `.typ`:
 
 **Resultado de la verificación:** `0` diferencias en los textos comparados.
 
+**Excepción editorial:** el detalle fiscal (CFDI 4.0: PUE/PPD/IVA) se mantiene únicamente en la tarjeta del proyecto **FisKey**; el resumen profesional y las habilidades generales no lo mencionan.
+
 ### PDF descargable
 
 El botón **Download CV (PDF)** apunta a:
@@ -252,7 +254,7 @@ Se muestran como badges limpios, sin porcentajes ni niveles numéricos. Los grup
 
 - Backend
 - Bases de Datos
-- Integración y Fiscal
+- Integración
 - Calidad y Despliegue
 - Frontend
 
