@@ -1,41 +1,50 @@
 export async function loadComponents(options) {
-    try {
-        // Split URL
-        var urlParts = options.url.split('/');
-        var fileName = urlParts[urlParts.length - 1];
-        
-        // Request and module URL
-        var now = new Date();
-        var requestUrl = window.location.href + options.url + '/' + fileName + '.html' + '?t=' + now.getTime();
-        var moduleUrl = '../../' + options.url + '/' + fileName + '.js';
+  try {
+    // Split URL: components/main/home -> home
+    const urlParts = options.url.split("/");
+    const fileName = urlParts[urlParts.length - 1];
 
-        console.log("Loading component: " + requestUrl);
-        let response = await fetch(requestUrl, { headers: { 'pragma': 'no-cache', 'Cache-Control': 'no-cache', 'Cache': 'no-cache' } });
-        
-        if (!response.ok) {
-            throw new Error(`Network response was not ok: ${response.statusText}`);
-        }
+    // Build absolute URLs so the site works from any base path
+    // (for example, GitHub Pages project sites under /portfolio/).
+    const requestUrl = new URL(
+      `${options.url}/${fileName}.html`,
+      document.baseURI,
+    );
+    requestUrl.searchParams.set("t", Date.now().toString());
 
-        let html = await response.text();
-        document.getElementById(options.parent).innerHTML = html;
-        
-        await importModule(moduleUrl);
-    } catch (error) {
-        console.error("Error loading component:", error);
+    const moduleUrl = new URL(
+      `../../${options.url}/${fileName}.js`,
+      import.meta.url,
+    );
+    moduleUrl.searchParams.set("t", Date.now().toString());
+
+    let response = await fetch(requestUrl, { cache: "no-store" });
+
+    if (!response.ok) {
+      throw new Error(
+        `Network response was not ok: ${response.status} ${response.statusText}`,
+      );
     }
+
+    let html = await response.text();
+    document.getElementById(options.parent).innerHTML = html;
+
+    await importModule(moduleUrl.href);
+  } catch (error) {
+    console.error(`Error loading component "${options.url}":`, error);
+  }
 }
 
-// Import module
+// Import the component module and run its init function, if present.
 export async function importModule(moduleUrl) {
-    try {
-        console.log("Loading module: " + moduleUrl);
-        let module = await import(moduleUrl);
-        if (module.init) {
-            module.init();
-        } else {
-            console.warn("No init function found in module:", moduleUrl);
-        }
-    } catch (error) {
-        console.error("Error importing module:", error);
+  try {
+    let module = await import(moduleUrl);
+    if (typeof module.init === "function") {
+      module.init();
+    } else {
+      console.warn("No init function found in module:", moduleUrl);
     }
+  } catch (error) {
+    console.error("Error importing module:", error);
+  }
 }

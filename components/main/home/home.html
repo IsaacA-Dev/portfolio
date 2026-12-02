@@ -1,17 +1,59 @@
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-<link rel="stylesheet" href="components/main/home/home.css">
-
-<div class="content">
-    <div class="portfolio_container">
-        <div class="welcome"></div>
-        <!-- <div class="timeline"></div> -->
-        <div class="projects">
-            <div class="projects_title">
-                <h1 id="projectsTitle">Proyectos</h1>
-            </div>
-            <div class="projects_container"></div>
-        </div>
-        <div class="skills"></div>
-        <div class="about_me"></div>
+<section id="welcome" class="welcome" aria-labelledby="welcome-title">
+  <div class="welcome-grid">
+    <div class="megaman-dialogue-box">
+      <p class="dialogue-eyebrow" id="welcome-eyebrow"></p>
+      <h1 class="dialogue-title" id="welcome-title"></h1>
+      <p class="dialogue-role" id="welcome-role"></p>
+      <p class="dialogue-stack-label" id="welcome-stack-label"></p>
+      <ul class="hero-stack" id="welcome-stack"></ul>
+      <div class="hero-actions" id="welcome-actions"></div>
     </div>
-</div>
+
+    <div class="welcome-image">
+      <img
+        src="assets/img/MegamanX2.gif"
+        alt="Mega Man X"
+        width="500"
+        height="500"
+      />
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects" aria-labelledby="projects-title">
+  <div class="section-heading">
+    <p class="section-kicker" id="projects-kicker"></p>
+    <h2 class="section-title" id="projects-title"></h2>
+    <p class="section-subtitle" id="projects-subtitle"></p>
+  </div>
+  <div class="projects-container" id="projects-container"></div>
+</section>
+
+<section id="skills" class="skills" aria-labelledby="skills-title">
+  <div class="section-heading">
+    <p class="section-kicker" id="skills-kicker"></p>
+    <h2 class="section-title" id="skills-title"></h2>
+    <p class="section-subtitle" id="skills-subtitle"></p>
+  </div>
+  <div class="skills-content" id="skills-content"></div>
+</section>
+
+<section id="about" class="about-me" aria-labelledby="about-title">
+  <div class="about-me-card">
+    <div class="about-me-image">
+      <img
+        src="assets/img/isaac.jpeg"
+        alt="Isaac González"
+        width="1200"
+        height="1600"
+        loading="lazy"
+      />
+    </div>
+    <div class="about-me-content">
+      <p class="section-kicker" id="about-kicker"></p>
+      <h2 class="section-title" id="about-title"></h2>
+      <p class="about-me-role" id="about-role"></p>
+      <p class="about-me-description" id="about-description"></p>
+    </div>
+  </div>
+</section>

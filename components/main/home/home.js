@@ -1,195 +1,184 @@
-import { data, currentLanguage, skills } from "../../data.js";
+import {
+  about,
+  currentLanguage,
+  profile,
+  projects,
+  skills,
+  ui,
+} from "../../data.js";
+
+let initialized = false;
 
 export const init = () => {
+  if (initialized) {
+    return;
+  }
+  initialized = true;
+
+  render();
+
+  document.addEventListener("languagechange", render);
+
+  // Links marked as pending should not jump to the top of the page.
+  document
+    .getElementById("projects-container")
+    .addEventListener("click", (event) => {
+      const pendingLink = event.target.closest("a[data-pending]");
+      if (pendingLink) {
+        event.preventDefault();
+      }
+    });
+
   console.log("Home loaded...");
-  drawWelcomeSection();
-  // drawTimeline()
-  drawProjectCards();
-  drawSkillsContainer();
-  drawAboutMe();
 };
 
-export const drawWelcomeSection = () => {
-  let welconmeContainer = document.querySelector(".welcome");
+function render() {
+  const t = ui[currentLanguage];
 
-  if (!welconmeContainer) {
-    console.error("Welcome container not found");
-    return;
+  document.title = t.meta.title;
+  const description = document.querySelector('meta[name="description"]');
+  if (description) {
+    description.setAttribute("content", t.meta.description);
   }
 
-  welconmeContainer.innerHTML = `
-    <div class="megaman-dialogue-box">
-      <div class="megaman-dialogue-text">
-      <h1>${currentLanguage === "es" ? "Hola, soy Isaac" : "Hi, I'm Isaac"}</h1>
-      <p>${currentLanguage === "es" ? "Desarrollador fullstack" : "Fullstack Developer"}</p>
-      </div>
-      <div class="megaman-dialogue-image">
-        <img src="assets/img/Zero.gif" alt="Zero">
-      </div>
-    </div>
-    <div class="welcome_image">
-      <img src="assets/img/MegamanX2.gif" alt="Megaman">  
-    </div>
+  drawWelcome(t);
+  drawProjects(t);
+  drawSkills(t);
+  drawAbout(t);
+}
+
+function drawWelcome(t) {
+  document.getElementById("welcome-eyebrow").textContent = t.hero.eyebrow;
+  document.getElementById("welcome-title").textContent = t.hero.greeting;
+  document.getElementById("welcome-role").textContent = t.hero.role;
+  document.getElementById("welcome-stack-label").textContent =
+    t.hero.stackLabel;
+
+  document.getElementById("welcome-stack").innerHTML = profile.stack
+    .map((technology) => `<li>${technology}</li>`)
+    .join("");
+
+  document.getElementById("welcome-actions").innerHTML = `
+    <a class="btn btn-primary" href="${profile.cv}" download="Isaac_Gonzalez_CV.pdf">
+      ${t.hero.downloadCv}
+    </a>
+    <a class="btn btn-secondary" href="${profile.github}" target="_blank" rel="noopener noreferrer">
+      ${t.hero.github} <span aria-hidden="true">↗</span>
+    </a>
+    <a class="btn btn-secondary" href="${profile.linkedin}" target="_blank" rel="noopener noreferrer">
+      ${t.hero.linkedin} <span aria-hidden="true">↗</span>
+    </a>
   `;
-};
+}
 
+function drawProjects(t) {
+  document.getElementById("projects-kicker").textContent = t.projects.kicker;
+  document.getElementById("projects-title").textContent = t.projects.title;
+  document.getElementById("projects-subtitle").textContent =
+    t.projects.subtitle;
 
-// Función para renderizar la sección de proyectos
-export const drawProjectCards = () => {
-  let projectsContainer = document.querySelector(".projects");
+  document.getElementById("projects-container").innerHTML = projects
+    .map((project) => {
+      const stack = project.stack
+        .map((technology) => `<li>${technology}</li>`)
+        .join("");
 
-  if (!projectsContainer) {
-    console.error("Projects container not found");
-    return;
-  }
+      return `
+        <article class="project-card">
+          <div class="project-preview">
+            <img
+              src="${project.image}"
+              alt="${project.name} preview"
+              loading="lazy"
+            />
+            <span class="project-status">${t.projects.production}</span>
+          </div>
 
-  // Renderizar el contenedor de proyectos con el título en el idioma actual
-  projectsContainer.innerHTML = `
-    <div class="projects_title">
-      <h1 id="projectsTitle">${currentLanguage === "es" ? "Proyectos" : "Projects"}</h1>
-    </div>
-    <div class="projects_container"></div>
-  `;
+          <div class="project-body">
+            <h3 class="project-name">${project.name}</h3>
+            <p class="project-text">
+              <strong>${t.projects.problemLabel}:</strong>
+              ${project.problem[currentLanguage]}
+            </p>
+            <p class="project-text">
+              <strong>${t.projects.architectureLabel}:</strong>
+              ${project.architecture[currentLanguage]}
+            </p>
 
-  let projectsListContainer = document.querySelector(".projects_container");
+            <ul class="project-stack" aria-label="${project.name} stack">
+              ${stack}
+            </ul>
 
-  if (!projectsListContainer) {
-    console.error("Projects list container not found");
-    return;
-  }
+            <div class="project-actions">
+              ${projectLink(
+                project.live_url,
+                t.projects.live,
+                t.projects.pending,
+                "btn-primary",
+              )}
+              ${projectLink(
+                project.github_url,
+                t.projects.github,
+                t.projects.pending,
+                "btn-secondary",
+              )}
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
 
-  projectsListContainer.innerHTML = "";
+function projectLink(url, label, pendingLabel, variant) {
+  const isPending = !url || url === "#";
 
-  // Renderizar las tarjetas de proyectos
-  data[currentLanguage].projects.forEach((project) => {
-    let projectCard = document.createElement("div");
-    projectCard.classList.add("project_card");
-    projectCard.innerHTML = `
-      <h2>${project.project_name}</h2>
-      <p>${project.description}</p>
-      <p><strong>${currentLanguage === "es" ? "Responsabilidades" : "Responsibilities"}:</strong> ${project.responsibilities}</p>
+  if (isPending) {
+    return `
+      <a
+        class="btn ${variant} is-pending"
+        href="#"
+        data-pending="true"
+        aria-disabled="true"
+        title="${pendingLabel}"
+      >${label}</a>
     `;
-    projectsListContainer.appendChild(projectCard);
-  });
-};
-
-export const drawSkillsContainer = () => {
-  const skillsContainer = document.querySelector(".skills");
-
-  if (!skillsContainer) {
-    console.error("Skills container not found");
-    return;
   }
 
-  // Estructura del contenedor
-  skillsContainer.innerHTML = `
-    <div class="skills_title">
-      <h1>${currentLanguage === "es" ? "Habilidades" : "Skills"}</h1>
-    </div>
-    <div class="skills_content">
-      <section class="technical_skills">
-        <h2>${currentLanguage === "es" ? "Técnicas" : "Technical Skills"}</h2>
-        <div class="skills_grid"></div>
-      </section>
-      <section class="soft_skills">
-        <h2>${currentLanguage === "es" ? "Blandas" : "Soft Skills"}</h2>
-        <div class="skills_grid"></div>
-      </section>
-    </div>
+  return `
+    <a class="btn ${variant}" href="${url}" target="_blank" rel="noopener noreferrer">
+      ${label} <span aria-hidden="true">↗</span>
+    </a>
   `;
+}
 
-  // Renderizado de habilidades técnicas
-  const techSkillsGrid = skillsContainer.querySelector(".technical_skills .skills_grid");
-  skills.hard_skills.forEach(skill => {
-    techSkillsGrid.innerHTML += `
-      <div class="skill_card" title="${skill.name}">
-        <img src="${skill.icon_url}" alt="${skill.name}">
-        <div class="skill_info">
-          <span>${skill.name}</span>
-        </div>
-      </div>
-    `;
-  });
+function drawSkills(t) {
+  document.getElementById("skills-kicker").textContent = t.skills.kicker;
+  document.getElementById("skills-title").textContent = t.skills.title;
+  document.getElementById("skills-subtitle").textContent = t.skills.subtitle;
 
-  // Renderizado de habilidades blandas
-  const softSkillsGrid = skillsContainer.querySelector(".soft_skills .skills_grid");
-  skills.soft_skills.forEach(skill => {
-    softSkillsGrid.innerHTML += `
-      <div class="skill_card" title="${skill.name}">
-      <div class="soft_skill_info">
-        <h2>${skill.name}</h2>
-      </div> 
-      </div>
-    `;
-  });
-};
+  const categories = ["frontend", "backend", "devops"];
 
-// Función para renderizar "Sobre mí"
-export const drawAboutMe = () => {
-  let aboutMeContainer = document.querySelector(".about_me");
+  document.getElementById("skills-content").innerHTML = categories
+    .map(
+      (category) => `
+        <section class="skill-group">
+          <h3 class="skill-group-title">${t.skills.categories[category]}</h3>
+          <ul class="skill-badges">
+            ${skills[category]
+              .map((skill) => `<li class="skill-badge">${skill}</li>`)
+              .join("")}
+          </ul>
+        </section>
+      `,
+    )
+    .join("");
+}
 
-  if (!aboutMeContainer) {
-    console.error("About Me container not found");
-    return;
-  }
-
-  const aboutMeData = data[currentLanguage].about_me;
-
-  aboutMeContainer.innerHTML = `
-    <div class="about_me_image">
-      <img src="assets/img/isaac.jpeg" alt="me">
-    </div>
-    <div class="about_me_title">
-      <h1>${currentLanguage === "es" ? "Sobre mí" : "About Me"}</h1>
-    </div>
-    <div class="about_me_description">
-      <p>${aboutMeData.description}</p>
-    </div>
-  `;
-};
-
-export const drawTimeline = () => {
-  const timelineContainer = document.querySelector(".timeline");
-
-  if (!timelineContainer) {
-    console.error("Timeline container not found");
-    return;
-  }
-
-  const timelineData = data[currentLanguage].evolution.timeline;
-
-  timelineContainer.innerHTML = `
-    <div class="timeline_title">
-      <h1>${currentLanguage === "es" ? "Línea del Tiempo" : "Timeline"}</h1>
-    </div>
-    <div class="timeline_events"></div>
-  `;
-
-  const timelineEventsContainer = timelineContainer.querySelector(".timeline_events");
-
-  timelineData.forEach((event, index) => {
-    const timelineEvent = document.createElement("div");
-
-    let row = index+1
-
-    // Asignar clase según el índice (par o impar)
-    if (row % 2 === 0) {
-      timelineEvent.classList.add("timeline_event", "timeline_event_right");
-    } else {
-      timelineEvent.classList.add("timeline_event", "timeline_event_left");
-    }
-
-    timelineEvent.innerHTML = `
-      <div class="timeline_date">
-        <small>${event.year}</small>
-      </div>
-      <div class="timeline_content">
-        <h3>${event.title}</h3>
-        <p>${event.description}</p>
-      </div>
-    `;
-
-    timelineEventsContainer.appendChild(timelineEvent);
-  });
-};
-
+function drawAbout(t) {
+  document.getElementById("about-kicker").textContent = t.about.kicker;
+  document.getElementById("about-title").textContent = t.about.title;
+  document.getElementById("about-role").textContent = t.about.role;
+  document.getElementById("about-description").textContent =
+    about[currentLanguage];
+}

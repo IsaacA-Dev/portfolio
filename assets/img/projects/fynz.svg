@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Fynz project preview placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a2b"/>
+      <stop offset="1" stop-color="#1e1e2e"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#4c8efc" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <circle cx="980" cy="120" r="230" fill="#22c55e" opacity="0.08"/>
+  <circle cx="1050" cy="560" r="190" fill="#4c8efc" opacity="0.1"/>
+  <text x="80" y="270" font-family="'Courier New', monospace" font-size="26" fill="#86efac" letter-spacing="10">PROJECT 01</text>
+  <text x="80" y="400" font-family="'Courier New', monospace" font-size="128" font-weight="bold" fill="#ffffff" letter-spacing="4">FYNZ</text>
+  <text x="84" y="462" font-family="'Courier New', monospace" font-size="30" fill="#aab8e8">Personal finance platform</text>
+  <rect x="80" y="520" width="330" height="54" rx="8" fill="none" stroke="#4c8efc" stroke-opacity="0.5"/>
+  <text x="104" y="555" font-family="'Courier New', monospace" font-size="20" fill="#aab8e8" letter-spacing="3">PREVIEW COMING SOON</text>
+  <text x="1120" y="620" text-anchor="end" font-family="'Courier New', monospace" font-size="22" fill="#ff9800" letter-spacing="4">isaac.dev</text>
+</svg>

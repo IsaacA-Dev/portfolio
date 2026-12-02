@@ -1,5 +1,24 @@
-<link rel="stylesheet" href="components/main/navbar/navbar.css">
-<div class="nav-container">
-    <div class="nav-buttons">
-    </div>
-</div>
+<nav class="navbar-container" aria-label="Main navigation">
+  <a class="nav-brand" href="#welcome">
+    <span class="nav-brand-mark" aria-hidden="true">&gt;_</span>
+    <span class="nav-brand-text">isaac.dev</span>
+  </a>
+
+  <button
+    class="nav-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="nav-menu"
+  >
+    <span class="nav-toggle-box" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+
+  <div class="nav-menu" id="nav-menu">
+    <div class="nav-links"></div>
+    <div class="language-switch" role="group"></div>
+  </div>
+</nav>
