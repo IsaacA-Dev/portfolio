@@ -58,6 +58,7 @@ export const ui = {
       production: "In production",
       highlights: "Highlights",
       live: "Live Demo",
+      full: "Full App",
       github: "GitHub",
       private: "Private Repository",
     },
@@ -120,6 +121,7 @@ export const ui = {
       production: "En producción",
       highlights: "Logros",
       live: "Demo en vivo",
+      full: "App completa",
       github: "GitHub",
       private: "Repositorio privado",
     },
@@ -348,7 +350,7 @@ export const projects = [
     ],
     achievements: {
       en: [
-        "Built the full-stack app with Next.js, React, TypeScript, Supabase SSR authentication, and 13 RPCs, with 17 test files; live demo: https://fynz-wheat.vercel.app/.",
+        "Built the full-stack app with Next.js, React, TypeScript, Supabase SSR authentication, and 13 RPCs, with 17 test files; live demo: https://fynz-wheat.vercel.app/demo.",
         "Developed the API with Node.js, Fastify, and Kysely on PostgreSQL, plus JWT, Zod validation, and REST/OpenAPI 3.0 docs; CI/CD with GitHub Actions to Vercel and Render.",
       ],
       es: [
@@ -356,7 +358,8 @@ export const projects = [
         "Desarrollé la app full-stack con Next.js, React y TypeScript, autenticación SSR y CI/CD con GitHub Actions.",
       ],
     },
-    live_url: "https://fynz-wheat.vercel.app/",
+    live_url: "https://fynz-wheat.vercel.app/demo",
+    app_url: "https://fynz-wheat.vercel.app/",
     github_url: "https://github.com/IsaacA-Dev/Fynz",
   },
   {

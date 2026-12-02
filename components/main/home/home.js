@@ -117,6 +117,9 @@ function drawProjects(t) {
       if (hasUrl(project.live_url)) {
         actions.push(projectLink(project.live_url, t.projects.live, "btn-primary"));
       }
+      if (hasUrl(project.app_url)) {
+        actions.push(projectLink(project.app_url, t.projects.full, "btn-secondary"));
+      }
       if (hasUrl(project.github_url)) {
         actions.push(
           projectLink(project.github_url, t.projects.github, "btn-secondary"),

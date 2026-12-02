@@ -217,7 +217,7 @@ Todo el texto está también disponible en español con la versión más recient
 
 | Proyecto | Descripción | Stack | Enlaces |
 | --- | --- | --- | --- |
-| **Fynz + Fynz-SRV** | App de finanzas personales y API REST. | TypeScript, Next.js, React, Node.js, Fastify, PostgreSQL (Supabase), OpenAPI 3.0, Vercel, GitHub Actions | [Live](https://fynz-wheat.vercel.app/) · [GitHub](https://github.com/IsaacA-Dev/Fynz) |
+| **Fynz + Fynz-SRV** | App de finanzas personales y API REST. | TypeScript, Next.js, React, Node.js, Fastify, PostgreSQL (Supabase), OpenAPI 3.0, Vercel, GitHub Actions | [Live Demo](https://fynz-wheat.vercel.app/demo) · [Full App](https://fynz-wheat.vercel.app/) · [GitHub](https://github.com/IsaacA-Dev/Fynz) |
 | **FisKey + FisKey License Service** | App fiscal local-first y microservicio de licencias. | Rust, Tauri, SvelteKit, Go, gRPC, SQLite, PostgreSQL (Supabase), Docker, Fly.io, GitHub Actions | Privados — etiqueta `Private Repository` |
 | **ByYourOrders** | Sistema de gestión de órdenes de manufactura. | Node.js, Express, Angular, MySQL, Docker, Kubernetes, Jenkins, Ansible | [GitHub](https://github.com/IsaacA-Dev/byo_project) |
 | **Booksmart** | PWA y API para gestión de citas y reservas. | Angular 21, TypeScript, Python, FastAPI, MySQL, Docker, GitHub Actions | Privados — etiqueta `Private Repository` |
@@ -228,7 +228,7 @@ Cada tarjeta incluye:
 - Descripción breve (`project.description`).
 - Logros del CV (`project.achievements`).
 - Chips de tecnologías (`project.stack`).
-- Botones **Live Demo** y **GitHub** (`live_url`, `github_url`).
+- Botones **Live Demo**, **Full App** y **GitHub** (`live_url`, `app_url`, `github_url`).
 
 > **Booksmart** no aparece en el CV actual. Se conservó como proyecto adicional y sus datos se tomaron de `../booksmart_pwa` y `../booksmart_backend`. El CV lista **ByYourOrders**, que se añadió para que el portafolio refleje el CV completo.
 
