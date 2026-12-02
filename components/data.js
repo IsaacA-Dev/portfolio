@@ -2,8 +2,8 @@ export const profile = {
   name: "Isaac Gonzalez",
   shortName: "Isaac Gonzalez",
   role: {
-    en: "Full-Stack Software Engineer (React, Node.js, PostgreSQL)",
-    es: "Desarrollador Backend & Full-Stack | SQL, APIs REST y Procesamiento Fiscal (CFDI 4.0)",
+    en: "Full-Stack & Backend Developer | Scalable APIs, SQL & Production Web Applications",
+    es: "Desarrollador Full-Stack & Backend | APIs escalables, SQL y aplicaciones web en producción",
   },
   email: "isaaca.dev.net@gmail.com",
   phone: "+526643118842",
