@@ -19,7 +19,7 @@ Los datos de `components/data.js` se sincronizaron con los archivos más recient
 
 | Idioma | Fuente |
 | --- | --- |
-| Inglés | `cv-neumo-en.typ` |
+| Inglés | `cv-en.typ` (versión general) |
 | Español | `cv-osa-fact.typ` |
 
 Se verificaron automáticamente contra los `.typ`:
@@ -42,11 +42,11 @@ El botón **Download CV (PDF)** apunta a:
 assets/cv/Isaac_Gonzalez_CV.pdf
 ```
 
-El PDF se compiló con Typst desde el CV en inglés más reciente:
+El PDF se compiló con Typst desde el CV general en inglés:
 
 ```bash
 cd ../cv
-typst compile cv-neumo-en.typ \
+typst compile cv-en.typ \
   ../portfolio/assets/cv/Isaac_Gonzalez_CV.pdf
 ```
 
@@ -60,7 +60,7 @@ Características: PDF válido, una página, metadatos y texto seleccionable.
 - **GitHub:** <https://github.com/IsaacA-Dev>
 - **LinkedIn:** <https://www.linkedin.com/in/isaac-gonzalez-dev/>
 
-> El `.typ` en inglés todavía usa el slug antiguo `isaac-gonzalez-27b7492a3`; el `.typ` en español más reciente usa `isaac-gonzalez-dev`. El portafolio usa este último, que coincide además con el enlace compartido originalmente.
+> El CV general en inglés (`cv-en.typ`) y el `.typ` en español más reciente usan `isaac-gonzalez-dev`. La variante `cv-neumo-en.typ` conserva el slug anterior.
 
 ---
 
@@ -218,9 +218,9 @@ Todo el texto está también disponible en español con la versión más recient
 | Proyecto | Descripción | Stack | Enlaces |
 | --- | --- | --- | --- |
 | **Fynz + Fynz-SRV** | App de finanzas personales y API REST. | TypeScript, Next.js, React, Node.js, Fastify, PostgreSQL (Supabase), OpenAPI 3.0, Vercel, GitHub Actions | [Live](https://fynz-wheat.vercel.app/) · [GitHub](https://github.com/IsaacA-Dev/Fynz) |
-| **FisKey + FisKey License Service** | App fiscal local-first y microservicio de licencias. | Rust, Tauri, SvelteKit, Go, gRPC, SQLite, PostgreSQL (Supabase), Docker, Fly.io, GitHub Actions | Privados (`#`) |
+| **FisKey + FisKey License Service** | App fiscal local-first y microservicio de licencias. | Rust, Tauri, SvelteKit, Go, gRPC, SQLite, PostgreSQL (Supabase), Docker, Fly.io, GitHub Actions | Privados — etiqueta `Private Repository` |
 | **ByYourOrders** | Sistema de gestión de órdenes de manufactura. | Node.js, Express, Angular, MySQL, Docker, Kubernetes, Jenkins, Ansible | [GitHub](https://github.com/IsaacA-Dev/byo_project) |
-| **Booksmart** | PWA y API para gestión de citas y reservas. | Angular 21, TypeScript, Python, FastAPI, MySQL, Docker, GitHub Actions | Privados (`#`) |
+| **Booksmart** | PWA y API para gestión de citas y reservas. | Angular 21, TypeScript, Python, FastAPI, MySQL, Docker, GitHub Actions | Privados — etiqueta `Private Repository` |
 
 Cada tarjeta incluye:
 
@@ -232,7 +232,7 @@ Cada tarjeta incluye:
 
 > **Booksmart** no aparece en el CV actual. Se conservó como proyecto adicional y sus datos se tomaron de `../booksmart_pwa` y `../booksmart_backend`. El CV lista **ByYourOrders**, que se añadió para que el portafolio refleje el CV completo.
 
-Los enlaces pendientes se renderizan deshabilitados y no navegan.
+Si un proyecto no tiene URL pública, se omite el botón correspondiente. Cuando no hay ni demo ni repositorio público, se muestra una etiqueta discreta **Private Repository** en lugar de botones muertos.
 
 ---
 
@@ -285,8 +285,8 @@ Si cambias de dominio o de nombre de repositorio, actualiza `og:url` y `og:image
 
 ## Verificación realizada
 
-- CV compilado con Typst 0.15.1 (`cv-neumo-en.typ`), PDF de una página.
-- Comparación automática contra `cv-neumo-en.typ` y `cv-osa-fact.typ`: **0 diferencias** en resumen, experiencia, educación, idiomas, skills y proyectos del CV.
+- CV compilado con Typst 0.15.1 (`cv-en.typ`), PDF de una página.
+- Comparación automática contra `cv-en.typ` y `cv-osa-fact.typ`: **0 diferencias** en resumen, experiencia, educación, idiomas, skills y proyectos del CV.
 - Servidor local con `python3 -m http.server 8000`.
 - Consola del navegador: **0 errores y 0 warnings**.
 - Todas las peticiones locales: **200 OK**.
@@ -295,7 +295,7 @@ Si cambias de dominio o de nombre de repositorio, actualiza `og:url` y `og:image
 - Cambio ES/EN probado: actualiza títulos, navbar, hero, experiencia, proyectos, skills, about, footer y `<html lang>`.
 - Enlaces de navbar probados: `#welcome`, `#experience`, `#projects`, `#skills`, `#about`.
 - Botón de descarga probado: `assets/cv/Isaac_Gonzalez_CV.pdf`.
-- Enlaces pendientes (`#`) probados: no mueven el scroll ni cambian el hash.
+- Proyectos sin URL pública: se ocultan los botones y se muestra la etiqueta `Private Repository`; no quedan enlaces `#` en las acciones de proyectos.
 - Ruta de GitHub Pages simulada en `/portfolio/`: carga correctamente.
 
 ---
@@ -310,11 +310,11 @@ Si cambias de dominio o de nombre de repositorio, actualiza `og:url` y `og:image
 
    Recomendado: capturas 1600×900 en PNG/JPG. Actualiza `image` en `components/data.js` si cambias la extensión.
 
-2. **Agregar URLs de FisKey** (`live_url` y `github_url` hoy `#`). Los repositorios son privados.
+2. **Agregar URLs de FisKey** en `components/data.js`. Mientras no existan, se muestra `Private Repository` y se omiten los botones.
 
-3. **Agregar URLs de Booksmart** (`live_url` y `github_url` hoy `#`). Los repositorios están bajo `MaveDevs` y no tienen demo pública activa.
+3. **Agregar URLs de Booksmart** en `components/data.js`. Los repositorios están bajo `MaveDevs` y no tienen demo pública activa. Mientras no existan, se muestra `Private Repository`.
 
-4. **Unificar el LinkedIn.** El portafolio usa `isaac-gonzalez-dev`; el `.typ` en inglés todavía tiene `isaac-gonzalez-27b7492a3`. Si el slug definitivo es el largo, actualiza `profile.linkedin` en `components/data.js` y recompila el CV.
+4. **Variante Neumo:** `cv-neumo-en.typ` conserva el LinkedIn anterior. Si vas a usar esa versión para postularte, actualízala también.
 
 5. **Confirmar el correo y teléfono** si cambian: hoy son `isaaca.dev.net@gmail.com` y `+52 664 311 8842`, exactamente como en el CV.
 
@@ -322,7 +322,7 @@ Si cambias de dominio o de nombre de repositorio, actualiza `og:url` y `og:image
 
    ```bash
    cd ../cv
-   typst compile cv-neumo-en.typ \
+   typst compile cv-en.typ \
      ../portfolio/assets/cv/Isaac_Gonzalez_CV.pdf
    ```
 

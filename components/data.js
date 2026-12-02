@@ -59,7 +59,7 @@ export const ui = {
       highlights: "Highlights",
       live: "Live Demo",
       github: "GitHub",
-      pending: "Link coming soon",
+      private: "Private Repository",
     },
     skills: {
       kicker: "03 // TOOLKIT",
@@ -121,7 +121,7 @@ export const ui = {
       highlights: "Logros",
       live: "Demo en vivo",
       github: "GitHub",
-      pending: "Enlace próximamente",
+      private: "Repositorio privado",
     },
     skills: {
       kicker: "03 // HERRAMIENTAS",

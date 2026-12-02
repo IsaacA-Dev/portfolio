@@ -22,16 +22,6 @@ export const init = () => {
 
   document.addEventListener("languagechange", render);
 
-  // Links marked as pending should not jump to the top of the page.
-  document
-    .getElementById("projects-container")
-    .addEventListener("click", (event) => {
-      const pendingLink = event.target.closest("a[data-pending]");
-      if (pendingLink) {
-        event.preventDefault();
-      }
-    });
-
   console.log("Home loaded...");
 };
 
@@ -123,6 +113,21 @@ function drawProjects(t) {
         .map((achievement) => `<li>${achievement}</li>`)
         .join("");
 
+      const actions = [];
+      if (hasUrl(project.live_url)) {
+        actions.push(projectLink(project.live_url, t.projects.live, "btn-primary"));
+      }
+      if (hasUrl(project.github_url)) {
+        actions.push(
+          projectLink(project.github_url, t.projects.github, "btn-secondary"),
+        );
+      }
+      if (actions.length === 0) {
+        actions.push(
+          `<span class="project-private">${t.projects.private}</span>`,
+        );
+      }
+
       return `
         <article class="project-card">
           <div class="project-preview">
@@ -150,18 +155,7 @@ function drawProjects(t) {
             </ul>
 
             <div class="project-actions">
-              ${projectLink(
-                project.live_url,
-                t.projects.live,
-                t.projects.pending,
-                "btn-primary",
-              )}
-              ${projectLink(
-                project.github_url,
-                t.projects.github,
-                t.projects.pending,
-                "btn-secondary",
-              )}
+              ${actions.join("")}
             </div>
           </div>
         </article>
@@ -170,21 +164,11 @@ function drawProjects(t) {
     .join("");
 }
 
-function projectLink(url, label, pendingLabel, variant) {
-  const isPending = !url || url === "#";
+function hasUrl(url) {
+  return typeof url === "string" && url.trim() !== "" && url !== "#";
+}
 
-  if (isPending) {
-    return `
-      <a
-        class="btn ${variant} is-pending"
-        href="#"
-        data-pending="true"
-        aria-disabled="true"
-        title="${pendingLabel}"
-      >${label}</a>
-    `;
-  }
-
+function projectLink(url, label, variant) {
   return `
     <a class="btn ${variant}" href="${url}" target="_blank" rel="noopener noreferrer">
       ${label} <span aria-hidden="true">↗</span>
