@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Boot overlay
+   Static in index.html so it can paint before the component DOM; controlled
+   by html.boot-pending and dismissed by js/motion/boot.js.
+   ========================================================================== */
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(47, 101, 189, 0.18), transparent 38%),
+    #0b0c14;
+  color: #e9f1fc;
+  font-family: var(--font-pixel);
+  pointer-events: auto;
+}
+
+.boot-pending .boot {
+  display: flex;
+}
+
+.boot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(101, 162, 235, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(101, 162, 235, 0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at center, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(
+    circle at center,
+    #000 0%,
+    transparent 78%
+  );
+  pointer-events: none;
+}
+
+.boot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 3px,
+    rgba(0, 0, 0, 0.16) 3px 4px
+  );
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.boot-panel {
+  position: relative;
+  width: min(680px, 100%);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  background: rgba(16, 17, 28, 0.94);
+  border: 1px solid rgba(76, 142, 252, 0.36);
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+.boot-panel::before,
+.boot-panel::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.boot-panel::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.boot-panel::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.boot-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(76, 142, 252, 0.24);
+}
+
+.boot-kicker,
+.boot-stage,
+.boot-foot {
+  margin: 0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.boot-kicker {
+  color: var(--accent);
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+}
+
+.boot-stage {
+  color: #65a2eb;
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+}
+
+.boot-core {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+}
+
+.boot-readout {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.boot-line {
+  margin: 0;
+  color: #b9c6ee;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.boot-line:first-child {
+  color: #e9f1fc;
+  font-weight: 600;
+}
+
+.boot-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.boot-steps li {
+  color: #6f7a9a;
+  font-family: var(--font-pixel);
+  font-size: 0.48rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.boot-steps li.is-active {
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(255, 152, 0, 0.45);
+}
+
+.boot-sprite {
+  position: relative;
+  display: grid;
+  width: 112px;
+  height: 112px;
+  place-items: center;
+  overflow: hidden;
+  background: #10111c;
+  border: 1px solid rgba(76, 142, 252, 0.28);
+}
+
+.boot-sprite img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.boot-standby {
+  opacity: 1;
+}
+
+.boot-success {
+  opacity: 0;
+}
+
+.boot.is-complete .boot-standby {
+  opacity: 0;
+}
+
+.boot.is-complete .boot-success {
+  opacity: 1;
+}
+
+.boot-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(76, 142, 252, 0.24);
+}
+
+.boot-meter-label {
+  color: var(--accent);
+  font-family: var(--font-pixel);
+  font-size: 0.48rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.boot-meter-track {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  background: rgba(76, 142, 252, 0.1);
+  border: 1px solid rgba(76, 142, 252, 0.22);
+}
+
+.boot-meter-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 8px,
+    rgba(255, 152, 0, 0.22) 8px 10px
+  );
+  box-shadow: 0 0 12px rgba(255, 152, 0, 0.35);
+}
+
+.boot-meter-value {
+  min-width: 3ch;
+  color: #dbe6ff;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-align: right;
+}
+
+.boot-foot {
+  margin-top: 0.9rem;
+  color: #6f7a9a;
+  font-family: var(--font-pixel);
+  font-size: 0.44rem;
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .boot {
+    padding: 16px;
+  }
+
+  .boot-core {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .boot-sprite {
+    width: 88px;
+    height: 88px;
+    justify-self: start;
+  }
+
+  .boot-line {
+    font-size: 0.66rem;
+  }
+
+  .boot-kicker {
+    font-size: 0.48rem;
+  }
+
+  .boot-stage {
+    font-size: 0.52rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot {
+    display: none !important;
+  }
+}

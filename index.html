@@ -50,7 +50,8 @@
     <link rel="stylesheet" href="./components/main/navbar/navbar.css" />
     <link rel="stylesheet" href="./components/main/home/home.css" />
     <link rel="stylesheet" href="./components/main/footer/footer.css" />
-    <link rel="stylesheet" href="./css/hud.css" />
+    <link rel="stylesheet" href="./css/hud.css?v=3" />
+    <link rel="stylesheet" href="./css/boot.css?v=3" />
 
     <!-- Motion stack: pinned ESM builds, no bundler. -->
     <script type="importmap">
@@ -62,7 +63,59 @@
         }
       }
     </script>
-    <script src="./js/main.js" type="module"></script>
+    <script src="./js/motion/boot-gate.js?v=3" type="module"></script>
+    <script src="./js/main.js?v=3" type="module"></script>
   </head>
-  <body></body>
+  <body>
+    <div id="boot" class="boot" aria-hidden="true">
+      <div class="boot-panel">
+        <div class="boot-top">
+          <p class="boot-kicker">MEGA MAN X // SYSTEM BOOT</p>
+          <p class="boot-stage" data-boot-stage>BOOT</p>
+        </div>
+
+        <div class="boot-core">
+          <div class="boot-readout">
+            <p class="boot-line">PLAYER 1 // ISAAC GONZALEZ</p>
+            <p class="boot-line">TIJUANA / MX</p>
+            <p class="boot-line">LOADING CORE MODULES</p>
+
+            <ul class="boot-steps">
+              <li data-boot-step="FONTS">FONTS</li>
+              <li data-boot-step="SPRITE">SPRITE</li>
+              <li data-boot-step="FRAME">FRAME</li>
+              <li data-boot-step="READY">READY</li>
+            </ul>
+          </div>
+
+          <div class="boot-sprite">
+            <img
+              class="boot-standby"
+              src="./assets/img/Zero.gif"
+              alt=""
+              width="112"
+              height="112"
+            />
+            <img
+              class="boot-success"
+              src="./assets/img/MegamanSucces.gif"
+              alt=""
+              width="112"
+              height="112"
+            />
+          </div>
+        </div>
+
+        <div class="boot-meter">
+          <span class="boot-meter-label">ENERGY</span>
+          <span class="boot-meter-track">
+            <span class="boot-meter-fill"></span>
+          </span>
+          <span class="boot-meter-value" data-boot-value>000</span>
+        </div>
+
+        <p class="boot-foot">SYSTEM READY // PLAYER 1</p>
+      </div>
+    </div>
+  </body>
 </html>

@@ -47,6 +47,7 @@ export function createTelemetry() {
   let clockTimer = 0;
   let scope = null;
   let measured = false;
+  let externalScroll = false;
 
   const sections = SECTION_IDS.map((id) => ({
     id,
@@ -131,6 +132,23 @@ export function createTelemetry() {
     updateScroll();
   }
 
+  /**
+   * When Lenis owns the frame loop, it also owns the scroll notification.
+   * Keep the native listener as a fallback for reduced-motion / no-Lenis runs.
+   */
+  function setExternalScroll(next) {
+    if (next === externalScroll) {
+      return;
+    }
+    externalScroll = next;
+
+    if (next) {
+      window.removeEventListener("scroll", onScroll);
+    } else {
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+  }
+
   function setActive(id, { silent = false, force = false } = {}) {
     if (!id) {
       return;
@@ -190,7 +208,9 @@ export function createTelemetry() {
   updateScroll();
   setActive(activeSection || "welcome", { silent: true });
 
-  window.addEventListener("scroll", onScroll, { passive: true });
+  if (!externalScroll) {
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
   window.addEventListener("resize", onScroll);
   window.addEventListener("load", onLoad, { once: true });
 
@@ -226,6 +246,8 @@ export function createTelemetry() {
 
   return {
     refresh,
+    updateScroll,
+    setExternalScroll,
     destroy() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);

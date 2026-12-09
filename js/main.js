@@ -5,11 +5,20 @@ document.addEventListener("DOMContentLoaded", load);
 
 async function load() {
   document.body.className = "main-page";
+
+  // The boot overlay is static in index.html so it can paint before the
+  // components finish. Preserve it across the body shell replacement.
+  const boot = document.getElementById("boot");
+
   document.body.innerHTML = `
     <header id="Navbar" class="navbar"></header>
     <main id="Content" class="content"></main>
     <footer id="Footer" class="footer"></footer>
   `;
+
+  if (boot) {
+    document.body.append(boot);
+  }
 
   for (const component of settings.load.main) {
     await loadComponents(component);
@@ -19,9 +28,11 @@ async function load() {
   // component has finished rendering its DOM. A failure here must never take
   // the portfolio down, so the import is guarded.
   try {
-    const { initMotion } = await import("./motion/index.js");
+    const { initMotion } = await import("./motion/index.js?v=3");
     initMotion();
   } catch (error) {
     console.error("Motion layer failed to initialize:", error);
+    document.getElementById("boot")?.remove();
+    document.documentElement.classList.remove("boot-pending");
   }
 }

@@ -314,6 +314,145 @@
 }
 
 /* ==========================================================================
+   Lenis
+   The native smooth scroll must stand down while Lenis owns the wheel.
+   ========================================================================== */
+
+/* Lenis 1.3 cleans every `lenis-*` class on each state update, so the stable
+   marker is its own `html.lenis` class. `lenis-active` stays as an alias for
+   the initial frame and for readability. */
+html.lenis,
+html.lenis-active {
+  scroll-behavior: auto;
+}
+
+/* ==========================================================================
+   Telemetry tape
+   ========================================================================== */
+
+.telemetry-tape {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 34px;
+  overflow: hidden;
+  background: #10111c;
+  border-block: 1px solid rgba(76, 142, 252, 0.22);
+  color: var(--muted);
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.telemetry-tape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 152, 0, 0.08),
+    transparent 12%,
+    transparent 88%,
+    rgba(255, 152, 0, 0.08)
+  );
+  pointer-events: none;
+}
+
+.telemetry-tape-tag {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 12px;
+  background: #141522;
+  border-right: 1px solid var(--hud-line);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.telemetry-tape-tag::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  animation: tape-blink 1.6s steps(2, end) infinite;
+}
+
+.telemetry-tape-window {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.telemetry-tape-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+
+.telemetry-tape-group {
+  display: block;
+  padding-inline: 0.9rem;
+  white-space: nowrap;
+}
+
+@keyframes tape-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.2;
+  }
+}
+
+/* Keep the LIVE tag clear of the fixed HUD rail, which sits on the same edge. */
+@media (min-width: 1360px) {
+  .telemetry-tape {
+    padding-left: 84px;
+  }
+}
+
+@media (min-width: 1520px) {
+  .telemetry-tape {
+    padding-left: 156px;
+  }
+}
+
+@media (max-width: 760px) {
+  .telemetry-tape {
+    height: 28px;
+    font-size: 0.44rem;
+  }
+
+  .telemetry-tape-tag {
+    padding-inline: 8px;
+  }
+
+  .telemetry-tape-group {
+    padding-inline: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .telemetry-tape-tag::before {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
    Hero pilot spec
    ========================================================================== */
 
