@@ -39,6 +39,22 @@ export const ui = {
         { label: "About", href: "#about" },
       ],
     },
+    hud: {
+      index: "Index",
+      local: "Local",
+      base: "Base",
+      scroll: "Scroll",
+      status: "Status",
+      statusValue: "Online",
+      energy: "Energy",
+      specLabel: "Pilot data",
+      spec: {
+        base: "Base",
+        since: "Active since",
+        shipped: "Shipped",
+        stack: "Core stack",
+      },
+    },
     hero: {
       eyebrow: "PLAYER 1 // READY",
       greeting: "Hi, I'm Isaac",
@@ -48,11 +64,11 @@ export const ui = {
       linkedin: "LinkedIn",
     },
     experience: {
-      kicker: "01 // EXPERIENCE",
+      kicker: "02 // EXPERIENCE",
       title: "Experience",
     },
     projects: {
-      kicker: "02 // WORK",
+      kicker: "03 // WORK",
       title: "Featured projects",
       subtitle: "Selected production work and personal projects.",
       production: "In production",
@@ -63,13 +79,13 @@ export const ui = {
       private: "Private Repository",
     },
     skills: {
-      kicker: "03 // TOOLKIT",
+      kicker: "04 // TOOLKIT",
       title: "Technical Skills",
       subtitle:
         "Technologies and tools I use to design, build and ship reliable products.",
     },
     about: {
-      kicker: "04 // PROFILE",
+      kicker: "05 // PROFILE",
       title: "About Me",
       educationTitle: "Education",
       languagesTitle: "Languages",
@@ -99,8 +115,24 @@ export const ui = {
         { label: "Experiencia", href: "#experience" },
         { label: "Proyectos", href: "#projects" },
         { label: "Habilidades", href: "#skills" },
-        { label: "Sobre mí", href: "#about" },
+        { label: "Sobre mi", href: "#about" },
       ],
+    },
+    hud: {
+      index: "Indice",
+      local: "Local",
+      base: "Base",
+      scroll: "Scroll",
+      status: "Estado",
+      statusValue: "En línea",
+      energy: "Energia",
+      specLabel: "Datos del piloto",
+      spec: {
+        base: "Base",
+        since: "Activo desde",
+        shipped: "Proyectos",
+        stack: "Stack",
+      },
     },
     hero: {
       eyebrow: "JUGADOR 1 // LISTO",
@@ -111,14 +143,14 @@ export const ui = {
       linkedin: "LinkedIn",
     },
     experience: {
-      kicker: "01 // EXPERIENCIA",
+      kicker: "02 // EXPERIENCIA",
       title: "Experiencia profesional",
     },
     projects: {
-      kicker: "02 // TRABAJO",
+      kicker: "03 // TRABAJO",
       title: "Proyectos destacados",
       subtitle: "Trabajo en producción y proyectos personales seleccionados.",
-      production: "En producción",
+      production: "En produccion",
       highlights: "Logros",
       live: "Demo en vivo",
       full: "App completa",
@@ -126,15 +158,15 @@ export const ui = {
       private: "Repositorio privado",
     },
     skills: {
-      kicker: "03 // HERRAMIENTAS",
-      title: "Habilidades técnicas",
+      kicker: "04 // HERRAMIENTAS",
+      title: "Habilidades tecnicas",
       subtitle:
         "Tecnologías y herramientas que uso para diseñar, construir y entregar productos confiables.",
     },
     about: {
-      kicker: "04 // PERFIL",
-      title: "Sobre mí",
-      educationTitle: "Educación",
+      kicker: "05 // PERFIL",
+      title: "Sobre mi",
+      educationTitle: "Educacion",
       languagesTitle: "Idiomas",
     },
     footer: {
@@ -159,7 +191,7 @@ export const experience = {
     {
       role: "Full-Stack Developer",
       company: "Atomic Digital Systems",
-      dates: "Feb 2026 – Present",
+      dates: "Feb 2026 - Present",
       location: "Tijuana, Mexico",
       achievements: [
         "Implemented centralized dynamic RBAC in Next.js/TypeScript/MUI with role hierarchy and no-redeploy updates.",
@@ -171,7 +203,7 @@ export const experience = {
     {
       role: "Database Analyst Intern",
       company: "Rodinmex S. de R.L. de C.V.",
-      dates: "Aug 2024 – Jan 2025",
+      dates: "Aug 2024 - Jan 2025",
       location: "Tijuana, Mexico",
       achievements: [
         "Modeled the ERP relational database from requirements, defining entities, relationships, and integrity rules.",
@@ -183,7 +215,7 @@ export const experience = {
     {
       role: "Desarrollador Full-Stack",
       company: "Atomic Digital Systems",
-      dates: "Feb 2026 – Actualidad",
+      dates: "Feb 2026 - Actualidad",
       location: "Tijuana, B.C.",
       achievements: [
         "Implementé migraciones SQL auditadas en PostgreSQL con PL/pgSQL, pruebas automatizadas con pgTAP y CI/CD con Docker y GitHub Actions, garantizando integridad y trazabilidad del esquema.",
@@ -195,7 +227,7 @@ export const experience = {
     {
       role: "Practicante — Analista de Bases de Datos",
       company: "Rodinmex S. de R.L. de C.V.",
-      dates: "Ago 2024 – Ene 2025",
+      dates: "Ago 2024 - Ene 2025",
       location: "Tijuana, B.C.",
       achievements: [
         "Diseñé y modelé la base de datos relacional de un ERP interno, definiendo entidades, relaciones, normalización y reglas de integridad.",
@@ -296,18 +328,18 @@ export const skills = {
         "MySQL",
         "SQLite",
         "MongoDB",
-        "modelado relacional y optimización de consultas SQL",
+        "Modelado relacional y optimización SQL",
       ],
     },
     {
-      title: "Integración",
+      title: "Integracion",
       items: ["APIs REST", "JSON", "XML", "OpenAPI 3.0", "gRPC"],
     },
     {
       title: "Calidad y Despliegue",
       items: [
         "Git",
-        "pruebas unitarias y de integración",
+        "Pruebas unitarias y de integración",
         "Docker",
         "CI/CD (GitHub Actions)",
       ],

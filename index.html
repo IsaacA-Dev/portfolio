@@ -37,12 +37,31 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./assets/fonts/mega-man-x.otf"
+      as="font"
+      type="font/otf"
+      crossorigin
+    />
     <link rel="stylesheet" href="./css/styles.css" />
     <link rel="stylesheet" href="./css/fontawesome/fontawesome.css" />
     <link rel="stylesheet" href="./css/fontawesome/solid.css" />
     <link rel="stylesheet" href="./components/main/navbar/navbar.css" />
     <link rel="stylesheet" href="./components/main/home/home.css" />
     <link rel="stylesheet" href="./components/main/footer/footer.css" />
+    <link rel="stylesheet" href="./css/hud.css" />
+
+    <!-- Motion stack: pinned ESM builds, no bundler. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "animejs": "https://esm.sh/animejs@4.5.0",
+          "lenis": "https://esm.sh/lenis@1.3.30",
+          "three": "https://esm.sh/three@0.187.0"
+        }
+      }
+    </script>
     <script src="./js/main.js" type="module"></script>
   </head>
   <body></body>
