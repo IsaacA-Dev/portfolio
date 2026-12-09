@@ -66,6 +66,8 @@ function render() {
   const t = ui[currentLanguage];
   const navbar = document.querySelector(".navbar-container");
   const navLinks = document.querySelector(".nav-links");
+  const focusedLang = document.activeElement?.closest?.(".lang-option")?.dataset
+    .lang;
 
   if (!navbar || !navLinks || !navToggle || !languageSwitch) {
     console.error("Navbar elements not found");
@@ -94,6 +96,14 @@ function render() {
       `;
     })
     .join("");
+
+  // innerHTML replaces the pressed button; restore focus to the equivalent
+  // option so keyboard users are not dropped back to <body>.
+  if (focusedLang) {
+    languageSwitch
+      .querySelector(`.lang-option[data-lang="${focusedLang}"]`)
+      ?.focus();
+  }
 
   console.log(`Navbar rendered in "${currentLanguage}".`);
 }
