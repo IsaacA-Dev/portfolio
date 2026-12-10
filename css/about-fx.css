@@ -1,0 +1,561 @@
+/* ==========================================================================
+   ABOUT / 05 PROFILE - OVERDRIVE (SOBRECARGA)
+   Additive to css/hud.css + components/main/home/home.css.
+   Owned by the CSS layer only: no keyframes, no JavaScript, no layout events.
+
+   Contract consumed by js/motion/about-fx.js:
+   - data-fx-state="idle | charging | charged" on .about-me-card
+   - aria-pressed="true" on .about-fx-trigger while the tank is active
+   - inline opacity/transform for the scan sweep, sparks and ring
+
+   Everything visible remains ASCII because it uses var(--font-pixel).
+   The "charged" state is deliberately complete in CSS so reduced-motion
+   users get the same reading with zero animation.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Card context, local tokens and stacking
+   ========================================================================== */
+
+.about-me-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  --fx-radius: 18px;
+  --fx-sky: var(--plasma-sky, #65a2eb);
+  --fx-orange: var(--energy, #ff9800);
+  --fx-orange-light: var(--energy-light, #ffcc80);
+  --fx-ink: var(--hud-text, #dbe6ff);
+  --fx-hairline: rgba(101, 162, 235, 0.26);
+  --fx-hairline-hot: rgba(255, 204, 128, 0.46);
+  --fx-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* The effect lives on z 0; image and copy stay above it. */
+.about-me-card > .about-me-image,
+.about-me-card > .about-me-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Anchors the absolutely positioned control on desktop. */
+.about-me-content {
+  position: relative;
+}
+
+/* ==========================================================================
+   2. Effect scaffold
+   ========================================================================== */
+
+.about-fx-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.about-fx-aura,
+.about-fx-scan,
+.about-fx-bar,
+.about-fx-stamp {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   3. Atmospheric layers
+   ========================================================================== */
+
+.about-fx-aura {
+  inset: 0;
+  background:
+    radial-gradient(
+      42% 62% at 86% 0%,
+      rgba(28, 113, 216, 0.34) 0%,
+      rgba(28, 113, 216, 0) 70%
+    ),
+    radial-gradient(
+      30% 46% at 70% 4%,
+      rgba(255, 152, 0, 0.16) 0%,
+      rgba(255, 152, 0, 0) 72%
+    );
+  opacity: 0;
+}
+
+/* Cyan -> orange band. The JS takes it from -160% to 420%. */
+.about-fx-scan {
+  top: -12%;
+  bottom: -12%;
+  left: 0;
+  width: 24%;
+  background: linear-gradient(
+    90deg,
+    rgba(28, 113, 216, 0) 0%,
+    rgba(60, 137, 230, 0.3) 32%,
+    rgba(255, 204, 128, 0.22) 58%,
+    rgba(255, 152, 0, 0) 100%
+  );
+  opacity: 0;
+  transform: translateX(-160%) skewX(-12deg);
+}
+
+/* Segmented orange rail, top inner edge. */
+.about-fx-bar {
+  top: 12px;
+  right: 28px;
+  left: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--fx-orange) 0 10px,
+    rgba(255, 152, 0, 0) 10px 14px
+  );
+  box-shadow:
+    0 0 10px rgba(255, 152, 0, 0.42),
+    0 0 2px rgba(255, 204, 128, 0.7);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Low-contrast watermark, clipped by the card radius. */
+.about-fx-stamp {
+  right: clamp(16px, 3vw, 32px);
+
+  /* Negative bottom crops the baseline against the card edge. */
+  bottom: clamp(-18px, -1.6vw, 10px);
+  color: var(--fx-orange);
+  font-family: var(--font-pixel);
+  font-size: clamp(1.5rem, 8.4vw, 4.6rem);
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  user-select: none;
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+/* Promote only while the burst owns the compositor. */
+.about-me-card[data-fx-state="charging"] .about-fx-aura {
+  will-change: opacity;
+}
+
+.about-me-card[data-fx-state="charging"] .about-fx-scan {
+  will-change: transform, opacity;
+}
+
+.about-me-card[data-fx-state="charging"] .about-fx-sprite {
+  will-change: transform;
+}
+
+/* The live region must stay hidden even if the shared .sr-only utility is
+   ever removed from the page stylesheet. */
+.about-fx-announcer {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   4. Control placement
+   ========================================================================== */
+
+.about-fx {
+  position: absolute;
+  top: -2px;
+  right: 0;
+  z-index: 4;
+  width: max-content;
+  min-width: 216px;
+  max-width: 300px;
+}
+
+/* ==========================================================================
+   5. Trigger: soft glass capsule
+   ========================================================================== */
+
+.about-fx-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  min-height: 66px;
+  margin: 0;
+  padding: 8px 12px 8px 9px;
+  border: 1px solid var(--fx-hairline);
+  border-radius: var(--fx-radius);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(60, 137, 230, 0.18) 0%,
+      rgba(15, 20, 36, 0.8) 48%,
+      rgba(28, 113, 216, 0.12) 100%
+    ),
+    radial-gradient(
+      120% 160% at 8% 0%,
+      rgba(101, 162, 235, 0.18) 0%,
+      rgba(101, 162, 235, 0) 56%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 10px 24px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(9, 11, 20, 0.18);
+  color: var(--fx-ink);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.22s var(--fx-ease);
+}
+
+.about-fx-trigger:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.about-fx-trigger:focus-visible {
+  border-color: var(--fx-hairline-hot);
+  outline: 2px solid var(--energy-light);
+  outline-offset: 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 30px rgba(0, 0, 0, 0.35),
+    0 0 22px rgba(255, 152, 0, 0.2),
+    0 0 38px rgba(28, 113, 216, 0.2);
+  transform: translateY(-1px);
+}
+
+.about-fx-trigger:active {
+  transform: translateY(0) scale(0.995);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-fx-trigger:hover {
+    border-color: var(--fx-hairline-hot);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 12px 30px rgba(0, 0, 0, 0.35),
+      0 0 22px rgba(255, 152, 0, 0.2),
+      0 0 38px rgba(28, 113, 216, 0.2);
+    transform: translateY(-1px);
+  }
+}
+
+/* ==========================================================================
+   6. Sub-Tank socket
+   ========================================================================== */
+
+.about-fx-socket {
+  position: relative;
+  display: grid;
+  flex: 0 0 48px;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  isolation: isolate;
+  border-radius: 13px;
+  background:
+    radial-gradient(
+      circle at 50% 44%,
+      rgba(60, 137, 230, 0.38) 0%,
+      rgba(12, 16, 32, 0.92) 72%
+    );
+  box-shadow:
+    inset 0 0 0 1px rgba(101, 162, 235, 0.28),
+    inset 0 0 16px rgba(28, 113, 216, 0.24),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.about-fx-sprite {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 44px;
+  height: 42px;
+  image-rendering: pixelated;
+  filter:
+    drop-shadow(0 4px 7px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 8px rgba(60, 137, 230, 0.2));
+}
+
+.about-fx-ring {
+  position: absolute;
+  inset: 4px;
+  z-index: 2;
+  border: 1.5px solid rgba(101, 162, 235, 0.75);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(60, 137, 230, 0.4);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.about-fx-spark {
+  position: absolute;
+  top: calc(50% - 1.5px);
+  left: calc(50% - 1.5px);
+  z-index: 3;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--fx-sky);
+  box-shadow: 0 0 6px rgba(60, 137, 230, 0.85);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Offset each spark so the burst reads as a spray, not a single line. */
+.about-fx-spark:nth-child(3) {
+  translate: -12px 2px;
+}
+
+.about-fx-spark:nth-child(4) {
+  translate: 9px 4px;
+}
+
+.about-fx-spark:nth-child(5) {
+  translate: -6px -2px;
+}
+
+.about-fx-spark:nth-child(6) {
+  translate: 12px -4px;
+}
+
+/* Contract order: ring (1), sprite (2), sparks (3-6). */
+.about-fx-spark:nth-child(even) {
+  background: var(--fx-orange);
+  box-shadow: 0 0 6px rgba(255, 152, 0, 0.85);
+}
+
+/* ==========================================================================
+   7. Copy: kicker + crossfading hint
+   ========================================================================== */
+
+.about-fx-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.about-fx-kicker {
+  display: block;
+  color: var(--fx-orange-light);
+  font-family: var(--font-pixel);
+  font-size: 0.4rem;
+  line-height: 1.2;
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.about-fx-hint {
+  position: relative;
+  display: grid;
+  width: max-content;
+  min-width: 96px;
+  min-height: 11px;
+}
+
+.about-fx-hint > span {
+  grid-area: 1 / 1;
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.about-fx-hint-idle {
+  color: var(--fx-ink);
+  opacity: 1;
+}
+
+.about-fx-hint-full {
+  color: var(--fx-orange-light);
+  text-shadow: 0 0 8px rgba(255, 152, 0, 0.5);
+  opacity: 0;
+}
+
+/* ==========================================================================
+   8. LED + chevron
+   ========================================================================== */
+
+.about-fx-led {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fx-sky);
+  box-shadow:
+    0 0 8px rgba(60, 137, 230, 0.9),
+    0 0 2px rgba(233, 241, 252, 0.9);
+}
+
+.about-fx-arrow {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  margin-left: 2px;
+  border-top: 1.5px solid rgba(255, 204, 128, 0.72);
+  border-right: 1.5px solid rgba(255, 204, 128, 0.72);
+  opacity: 0.85;
+  transform: rotate(45deg);
+  transition: transform 0.24s var(--fx-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-fx-trigger:hover .about-fx-arrow {
+    transform: translateX(1px) rotate(45deg);
+  }
+}
+
+.about-fx-trigger:focus-visible .about-fx-arrow {
+  transform: translateX(1px) rotate(45deg);
+}
+
+/* ==========================================================================
+   9. State: charging / charged
+   Static fallbacks. JS may override with inline transforms for the show.
+   ========================================================================== */
+
+/* ---- Control state (card or aria-pressed) ---- */
+
+.about-me-card[data-fx-state="charging"] .about-fx-trigger {
+  border-color: rgba(255, 152, 0, 0.34);
+}
+
+.about-me-card[data-fx-state="charged"] .about-fx-trigger,
+.about-fx-trigger[aria-pressed="true"] {
+  border-color: var(--fx-hairline-hot);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 30px rgba(0, 0, 0, 0.35),
+    0 0 24px rgba(255, 152, 0, 0.22),
+    0 0 44px rgba(28, 113, 216, 0.16);
+}
+
+.about-me-card[data-fx-state="charging"] .about-fx-led,
+.about-me-card[data-fx-state="charged"] .about-fx-led,
+.about-fx-trigger[aria-pressed="true"] .about-fx-led {
+  background: var(--fx-orange);
+  box-shadow:
+    0 0 10px rgba(255, 152, 0, 0.9),
+    0 0 3px rgba(255, 204, 128, 0.9);
+}
+
+.about-me-card[data-fx-state="charging"] .about-fx-socket,
+.about-me-card[data-fx-state="charged"] .about-fx-socket,
+.about-fx-trigger[aria-pressed="true"] .about-fx-socket {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 204, 128, 0.32),
+    inset 0 0 18px rgba(255, 152, 0, 0.16),
+    0 4px 14px rgba(0, 0, 0, 0.3),
+    0 0 18px rgba(255, 152, 0, 0.12);
+}
+
+/* Hint crossfade fallback (inline styles from JS win when present). */
+.about-me-card[data-fx-state="charged"] .about-fx-hint-idle,
+.about-fx-trigger[aria-pressed="true"] .about-fx-hint-idle {
+  opacity: 0;
+}
+
+.about-me-card[data-fx-state="charged"] .about-fx-hint-full,
+.about-fx-trigger[aria-pressed="true"] .about-fx-hint-full {
+  opacity: 1;
+}
+
+/* ---- Layer state (card) ---- */
+
+.about-me-card[data-fx-state="charged"] .about-fx-aura {
+  opacity: 1;
+}
+
+.about-me-card[data-fx-state="charged"] .about-fx-bar {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.about-me-card[data-fx-state="charged"] .about-fx-stamp {
+  opacity: 0.08;
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   10. Responsive
+   Desktop: floating in the title's right negative space.
+   Tablet/mobile: returns to flow after the description.
+   ========================================================================== */
+
+@media (max-width: 1000px) {
+  .about-fx {
+    position: static;
+    top: auto;
+    right: auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 300px;
+    margin-top: 0.9rem;
+  }
+}
+
+/* ==========================================================================
+   11. Reduced motion: static, no transitions, no scan, no particles
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-fx-trigger,
+  .about-fx-trigger .about-fx-arrow,
+  .about-fx-trigger .about-fx-led,
+  .about-fx-trigger .about-fx-hint > span,
+  .about-fx-aura,
+  .about-fx-scan,
+  .about-fx-bar,
+  .about-fx-stamp {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .about-fx-trigger:hover,
+  .about-fx-trigger:focus-visible,
+  .about-fx-trigger:active {
+    transform: none;
+  }
+
+  .about-fx-trigger:hover .about-fx-arrow,
+  .about-fx-trigger:focus-visible .about-fx-arrow {
+    transform: rotate(45deg);
+  }
+
+  .about-fx-scan,
+  .about-fx-ring,
+  .about-fx-spark {
+    opacity: 0 !important;
+  }
+
+  .about-fx-scan {
+    transform: translateX(-160%) skewX(-12deg) !important;
+  }
+
+}

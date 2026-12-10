@@ -4,6 +4,7 @@ import { createTape } from "./tape.js?v=11";
 import { createTelemetry } from "./telemetry.js?v=11";
 import { initReveals } from "./reveals.js?v=11";
 import { createStageSelect } from "./stage-select.js?v=11";
+import { createAboutFx } from "./about-fx.js?v=12";
 
 let state = null;
 let pendingModules = null;
@@ -30,6 +31,7 @@ function destroyModules(modules) {
 
   modules.scroll?.destroy();
   modules.stageSelect?.destroy();
+  modules.aboutFx?.destroy();
   modules.reveals?.destroy();
   modules.telemetry?.destroy();
   modules.tape?.destroy();
@@ -69,7 +71,8 @@ async function mount(version) {
   const telemetry = createTelemetry();
   let reveals = initReveals({ reducedMotion: reduced });
   const stageSelect = createStageSelect({ reducedMotion: reduced });
-  const local = { boot, tape, telemetry, reveals, stageSelect };
+  const aboutFx = createAboutFx({ reducedMotion: reduced });
+  const local = { boot, tape, telemetry, reveals, stageSelect, aboutFx };
   pendingModules = local;
 
   // Splitting the titles can change their box height; re-measure without
@@ -127,6 +130,7 @@ async function mount(version) {
       local.reveals = reveals;
 
       stageSelect.refresh();
+      aboutFx.refresh();
       telemetry.updateScroll();
       scroll.resize();
     }
@@ -135,7 +139,16 @@ async function mount(version) {
       return;
     }
 
-    state = { boot, tape, telemetry, reveals, stageSelect, scroll, reduced };
+    state = {
+      boot,
+      tape,
+      telemetry,
+      reveals,
+      stageSelect,
+      aboutFx,
+      scroll,
+      reduced,
+    };
     if (pendingModules === local) {
       pendingModules = null;
     }
@@ -193,6 +206,7 @@ export function initMotion() {
       state.reveals?.destroy({ revertText: false });
       state.reveals = initReveals({ reducedMotion: state.reduced });
 
+      state.aboutFx?.refresh();
       state.stageSelect?.refresh();
       state.telemetry?.updateScroll();
       state.scroll?.resize();
