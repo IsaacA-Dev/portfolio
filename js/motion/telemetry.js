@@ -5,7 +5,7 @@ import {
   profile,
   projects,
   ui,
-} from "../../components/data.js";
+} from "../../components/data.js?v=11";
 
 const SECTION_IDS = ["welcome", "experience", "projects", "skills", "about"];
 const REDUCED_MOTION = window.matchMedia?.(

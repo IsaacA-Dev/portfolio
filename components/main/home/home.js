@@ -8,7 +8,7 @@ import {
   skills,
   summary,
   ui,
-} from "../../data.js";
+} from "../../data.js?v=11";
 
 let initialized = false;
 

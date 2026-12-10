@@ -1,4 +1,4 @@
-import { changeLanguage, currentLanguage, ui } from "../../data.js";
+import { changeLanguage, currentLanguage, ui } from "../../data.js?v=11";
 
 let navToggle;
 let navMenu;

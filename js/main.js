@@ -28,7 +28,7 @@ async function load() {
   // component has finished rendering its DOM. A failure here must never take
   // the portfolio down, so the import is guarded.
   try {
-    const { initMotion } = await import("./motion/index.js?v=9");
+    const { initMotion } = await import("./motion/index.js?v=11");
     initMotion();
   } catch (error) {
     console.error("Motion layer failed to initialize:", error);

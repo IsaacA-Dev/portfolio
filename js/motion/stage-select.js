@@ -1,9 +1,9 @@
 import { animate, stagger } from "animejs";
-import { currentLanguage, projects, ui } from "../../components/data.js";
+import { currentLanguage, projects, ui } from "../../components/data.js?v=11";
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 const FINE_POINTER_QUERY = "(pointer: fine)";
-const STAGE_MODULE = "../webgl/stage.js?v=8";
+const STAGE_MODULE = "../webgl/stage.js?v=11";
 
 const PANEL_OFFSET = 12;
 const PANEL_DURATION = 440;
@@ -16,6 +16,7 @@ const COPY = {
     kicker: "STAGE SELECT // 04 MISSIONS",
     hint: "ARROWS + TAB // ENTER TO SELECT",
     mission: "MISSION",
+    role: "ROLE",
     stack: "STACK",
     status: "STATUS",
     highlights: "HIGHLIGHTS",
@@ -25,6 +26,7 @@ const COPY = {
     kicker: "SELECCION DE ETAPA // 04 MISIONES",
     hint: "FLECHAS + TAB // ENTER PARA ELEGIR",
     mission: "MISION",
+    role: "ROL",
     stack: "STACK",
     status: "ESTADO",
     highlights: "LOGROS",
@@ -182,25 +184,40 @@ export function createStageSelect({ reducedMotion = false } = {}) {
     const copy = element("div", "stage-copy");
     const mission = element("p", "stage-mission");
     const title = element("h3", "stage-title");
+    const value = element("p", "stage-value");
     const description = element("p", "stage-description");
     const highlights = element("div", "stage-highlights");
     const highlightsLabel = element("p", "stage-highlights-label");
     const highlightsList = document.createElement("ul");
     highlightsList.className = "stage-highlights-list";
     highlights.append(highlightsLabel, highlightsList);
-    copy.append(mission, title, description, highlights);
 
-    const spec = element("div", "stage-spec");
+    // Compact mission metadata: role and status share one hairline strip.
+    const meta = element("div", "stage-meta");
+    const roleItem = element("div", "stage-meta-item");
+    const roleLabel = element("p", "stage-spec-label");
+    const role = element("p", "stage-role");
+    roleItem.append(roleLabel, role);
+
+    const statusItem = element("div", "stage-meta-item");
+    const statusLabel = element("p", "stage-spec-label");
+    const status = element("p", "stage-status");
+    statusItem.append(statusLabel, status);
+    meta.append(roleItem, statusItem);
+
+    // Title/value -> compact meta -> highlights; the stack stays lighter.
+    copy.append(mission, title, value, description, meta, highlights);
+
+    // Stack is a light technical list, not a row of boxes.
+    const stackBlock = element("div", "stage-stack-block");
     const stackLabel = element("p", "stage-spec-label");
     const stack = document.createElement("ul");
     stack.className = "stage-stack";
-    const statusLabel = element("p", "stage-spec-label");
-    const status = element("p", "stage-status");
-    spec.append(stackLabel, stack, statusLabel, status);
+    stackBlock.append(stackLabel, stack);
 
     const actions = element("div", "stage-actions");
 
-    preview.append(media, copy, spec, actions);
+    preview.append(media, copy, stackBlock, actions);
     grid.append(index, preview);
 
     const announcer = element("p", "stage-announcer sr-only");
@@ -218,14 +235,17 @@ export function createStageSelect({ reducedMotion = false } = {}) {
       fallback,
       mission,
       title,
+      value,
       description,
       highlights,
       highlightsLabel,
       highlightsList,
-      stackLabel,
-      stack,
+      roleLabel,
+      role,
       statusLabel,
       status,
+      stackLabel,
+      stack,
       actions,
       announcer,
     };
@@ -249,6 +269,7 @@ export function createStageSelect({ reducedMotion = false } = {}) {
     nodes.kicker.textContent = copy.kicker;
     nodes.hint.textContent = copy.hint;
     nodes.highlightsLabel.textContent = copy.highlights;
+    nodes.roleLabel.textContent = copy.role;
     nodes.index.setAttribute("aria-label", copy.group);
   }
 
@@ -306,6 +327,8 @@ export function createStageSelect({ reducedMotion = false } = {}) {
       activeIndex,
     )}`;
     nodes.title.textContent = project.name;
+    nodes.value.textContent =
+      project.value?.[currentLanguage] || project.value?.en || "";
     nodes.description.textContent =
       project.description[currentLanguage] || project.description.en || "";
 
@@ -331,6 +354,9 @@ export function createStageSelect({ reducedMotion = false } = {}) {
       }),
     );
 
+    nodes.roleLabel.textContent = stageCopy().role;
+    nodes.role.textContent =
+      project.role?.[currentLanguage] || project.role?.en || "";
     nodes.statusLabel.textContent = stageCopy().status;
     nodes.status.textContent = state;
     if (state === "PRIVATE") {
@@ -396,13 +422,16 @@ export function createStageSelect({ reducedMotion = false } = {}) {
     return [
       nodes.mission,
       nodes.title,
+      nodes.value,
       nodes.description,
+      nodes.roleLabel,
+      nodes.role,
+      nodes.statusLabel,
+      nodes.status,
       nodes.highlightsLabel,
       ...nodes.highlightsList.children,
       nodes.stackLabel,
       ...nodes.stack.children,
-      nodes.statusLabel,
-      nodes.status,
       ...nodes.actions.children,
     ].filter((target) => target instanceof HTMLElement);
   }

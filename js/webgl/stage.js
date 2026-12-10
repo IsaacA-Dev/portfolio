@@ -3,7 +3,7 @@ import { animate } from "animejs";
 import {
   stageFragmentShader,
   stageVertexShader,
-} from "./shaders.js?v=8";
+} from "./shaders.js?v=11";
 
 /**
  * Boss Select WebGL stage.
@@ -12,6 +12,12 @@ import {
  * full-screen quad inside `.stage-media`. It deliberately owns its canvas,
  * observers, listeners and GPU resources so the motion layer can mount and
  * tear it down without leaking into the rest of the page.
+ *
+ * Preview sources go through the same pipeline: SVG placeholders and real
+ * raster captures (PNG, WebP, JPEG or any format the browser can decode) are
+ * baked into an opaque 1280x720 canvas with an object-fit: cover draw. The
+ * fragment shader applies the same cover rule against the live container
+ * aspect, so a 16:10 capture is center-cropped instead of stretched.
  *
  * The module only loads `three` after `createStage` has passed the desktop gate
  * and is called through a dynamic import; there is no top-level Three import.
@@ -97,13 +103,17 @@ function waitForImageLoad(image) {
 }
 
 /**
- * Safari-safe SVG load. The image gets explicit dimensions before `src` so the
- * decode has a layout box even when the SVG only ships a viewBox. `decode()`
- * rejects on a few Safari/SVG combinations that still produce a valid bitmap,
- * so the load event is the source of truth before giving up.
+ * Load a preview image without assuming its format. SVG placeholders, PNG,
+ * WebP and any other browser-decodable source take this path.
  *
- * Intrinsic dimensions are not required: the raster step falls back to the
- * explicit 1280x720 box when the SVG reports no natural size.
+ * The explicit 1280x720 attributes are attached before `src` so an SVG with
+ * only a viewBox still has a layout box to decode into; raster images ignore
+ * them for intrinsic size and keep their real naturalWidth/naturalHeight.
+ *
+ * `decode()` is the normal fast path. A few Safari/SVG (and older WebP)
+ * combinations reject a decode that still produces a valid bitmap, so a
+ * rejected decode waits for the `load` event before failing. A real network or
+ * parse error rejects through both paths.
  */
 async function loadStageImage(url) {
   const image = new Image();
@@ -129,8 +139,8 @@ async function loadStageImage(url) {
   } catch (error) {
     decodeError = error;
 
-    // A rejected decode can still be a valid SVG in Safari. Wait for the
-    // load event; a real network/decode failure rejects here.
+    // A rejected decode can still produce a valid bitmap in Safari. Wait for
+    // the load event; a real network/decode failure rejects here.
     try {
       await loaded;
     } catch (loadError) {
@@ -144,9 +154,15 @@ async function loadStageImage(url) {
 }
 
 /**
- * Rasterize the SVG into an opaque 1280×720 canvas using an object-fit: cover
- * draw. The flat background guarantees the texture never contains transparent
- * holes, which keeps the WebGL preview from flashing the panel underneath.
+ * Bake any loaded image (SVG, PNG, WebP, JPEG...) into an opaque 1280x720
+ * canvas using an object-fit: cover draw. The shader applies the same cover
+ * rule against the container aspect, so a 16:10 capture is center-cropped
+ * here, never stretched, and the 16:9 texture continues to fill the preview.
+ *
+ * The flat STAGE_BACKGROUND fill guarantees the texture never contains
+ * transparent holes, so alpha in a PNG/WebP source cannot flash the panel
+ * underneath. Sources without intrinsic dimensions (some SVGs) fall back to
+ * the explicit 1280x720 box instead of dividing by zero.
  */
 function rasterizeStageImage(image) {
   const canvas = document.createElement("canvas");
@@ -167,6 +183,9 @@ function rasterizeStageImage(image) {
     image.naturalWidth > 0 && image.naturalHeight > 0;
   const sourceWidth = hasNaturalSize ? image.naturalWidth : RASTER_WIDTH;
   const sourceHeight = hasNaturalSize ? image.naturalHeight : RASTER_HEIGHT;
+
+  // object-fit: cover. The larger ratio fills both axes; the centered draw
+  // below clips the overflow, which keeps a 16:10 source undistorted.
   const scale = Math.max(
     RASTER_WIDTH / sourceWidth,
     RASTER_HEIGHT / sourceHeight,
@@ -196,6 +215,11 @@ function rasterizeStageImage(image) {
  *
  * The returned uniforms are plain Anime.js targets:
  *   animate(stage.uniforms.uHover, { value: 1, duration: 450, ease: "outQuart" });
+ *
+ * Preview URLs may be SVG placeholders or raster captures (.png, .webp,
+ * .jpg...). Each source is baked to 1280x720 with an object-fit: cover draw;
+ * the fragment shader repeats cover for the live container aspect, so a 16:10
+ * capture is cropped, not deformed.
  *
  * `setImage` keeps at most two textures alive: the committed preview
  * (`uTexturePrev`) and the incoming preview (`uTextureNext`). `uTransition`
@@ -873,8 +897,9 @@ export async function createStage({
 
   /**
    * Swap the preview without recreating the canvas, renderer or material.
-   * A monotonically increasing token keeps a slow, older SVG from overwriting
-   * the most recent selection.
+   * SVG, PNG and WebP URLs share this path. A monotonically increasing token
+   * keeps a slow, older image request from overwriting the most recent
+   * selection, and each superseded or replaced texture is released.
    */
   async function setImage(url, nextAlt = "") {
     if (destroyed) {

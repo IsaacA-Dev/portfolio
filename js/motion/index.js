@@ -1,9 +1,9 @@
-import { currentLanguage } from "../../components/data.js";
-import { initBoot } from "./boot.js?v=5";
-import { createTape } from "./tape.js?v=5";
-import { createTelemetry } from "./telemetry.js?v=5";
-import { initReveals } from "./reveals.js?v=6";
-import { createStageSelect } from "./stage-select.js?v=9";
+import { currentLanguage } from "../../components/data.js?v=11";
+import { initBoot } from "./boot.js?v=11";
+import { createTape } from "./tape.js?v=11";
+import { createTelemetry } from "./telemetry.js?v=11";
+import { initReveals } from "./reveals.js?v=11";
+import { createStageSelect } from "./stage-select.js?v=11";
 
 let state = null;
 let pendingModules = null;
@@ -86,7 +86,7 @@ async function mount(version) {
   try {
     if (!reduced) {
       try {
-        const { initSmoothScroll } = await import("./scroll.js?v=5");
+        const { initSmoothScroll } = await import("./scroll.js?v=11");
 
         // The page may have been hidden or remounted during the import. The
         // pending local DOM was already destroyed by destroyCurrent().

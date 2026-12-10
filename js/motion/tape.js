@@ -3,7 +3,7 @@ import {
   currentLanguage,
   profile,
   projects,
-} from "../../components/data.js";
+} from "../../components/data.js?v=11";
 
 const COPY = {
   en: {

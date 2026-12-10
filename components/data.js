@@ -362,6 +362,14 @@ export const projects = [
       en: "Personal finance app and backend REST API",
       es: "Aplicación financiera personal y su API backend",
     },
+    value: {
+      en: "Tracks personal finances in a full-stack app, with a documented REST API behind it.",
+      es: "Gestiona finanzas personales en una app full-stack, con una API REST documentada detrás.",
+    },
+    role: {
+      en: "Full-stack + API",
+      es: "Full-stack + API",
+    },
     stack: [
       "TypeScript",
       "Next.js",
@@ -394,6 +402,14 @@ export const projects = [
     description: {
       en: "Local-first tax application and licensing microservice",
       es: "Aplicación de escritorio con procesamiento local para cálculo fiscal",
+    },
+    value: {
+      en: "Calculates taxes locally from CFDI invoices and licenses the desktop app offline.",
+      es: "Calcula impuestos en local a partir de facturas CFDI y licencia la app de escritorio sin conexión.",
+    },
+    role: {
+      en: "Desktop + licensing",
+      es: "Escritorio + licencias",
     },
     stack: [
       "Rust",
@@ -428,6 +444,14 @@ export const projects = [
       en: "Manufacturing order management system",
       es: "Sistema de gestión de órdenes de manufactura",
     },
+    value: {
+      en: "Coordinates manufacturing orders, materials and roles from one operational dashboard.",
+      es: "Coordina órdenes, materiales y roles de manufactura desde un solo panel operativo.",
+    },
+    role: {
+      en: "API + frontend",
+      es: "API + frontend",
+    },
     stack: [
       "Node.js",
       "Express",
@@ -458,6 +482,14 @@ export const projects = [
     description: {
       en: "PWA and backend API for appointment and booking management",
       es: "PWA y backend API para gestión de citas y reservas",
+    },
+    value: {
+      en: "Publishes availability and takes bookings through a multi-tenant PWA and API.",
+      es: "Publica disponibilidad y recibe reservas con una PWA y una API multi-tenant.",
+    },
+    role: {
+      en: "PWA + API",
+      es: "PWA + API",
     },
     stack: [
       "Angular 21",

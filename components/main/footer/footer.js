@@ -1,4 +1,4 @@
-import { currentLanguage, profile, ui } from "../../data.js";
+import { currentLanguage, profile, ui } from "../../data.js?v=11";
 
 let initialized = false;
 
